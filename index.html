@@ -3,282 +3,347 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Il mio portafoglio</title>
-<meta name="theme-color" content="#141415"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Portafoglio"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
-<meta name="robots" content="noindex"><meta name="x-search" content="Cruscotto personale del portafoglio investimenti, scuro, con patrimonio netto e lordo, grafico dell'andamento per periodo, torta delle allocazioni cliccabile, liquidità per conto e tabella delle posizioni con prezzi live. Simile a un'app di trading o di monitoraggio patrimonio.">
+<title>Finance OS</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Finance OS">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#141415;--panel:#1d1d1f;--panel2:#262628;--line:#323235;--fg:#ffffff;--muted:#a1a1a6;--faint:#6e6e73;
-  --ok:#22c55e;--ok-soft:rgba(34,197,94,.14);--bad:#ef4444;--bad-soft:rgba(239,68,68,.14);--warn:#f5b301;--accent:#2f7bff;--accent-soft:rgba(47,123,255,.16);
-  --radius:14px;
+  --bg:#ffffff;--panel:#f4f5f7;--panel2:#eaecf0;--line:#e3e5ea;--fg:#101114;--muted:#626670;--faint:#9a9ea8;
+  --accent:#1f5eff;--accent-soft:rgba(31,94,255,.10);--ok:#159947;--ok-soft:rgba(21,153,71,.12);--bad:#d92d2d;--bad-soft:rgba(217,45,45,.10);--warn:#b7791f;--warn-soft:rgba(183,121,31,.10);
+  --radius:16px;--side:240px;
 }
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px}
-button{font:inherit;color:inherit}
-.wrap{max-width:1320px;margin:0 auto;padding:22px 22px 60px}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-header.top h1{font-size:22px;font-weight:650;margin:0;letter-spacing:-.01em}
-header.top .st{color:var(--muted);font-size:12px;margin-top:3px}
-.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;transition:background .15s,border-color .15s}
-.btn:hover{border-color:#4a4a4f;background:#2c2c2f}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.grid{display:grid;gap:14px}
-.g-hero{grid-template-columns:1.15fr 2fr}
-.g-2{grid-template-columns:1fr 1fr}
-.g-kpi{grid-template-columns:repeat(5,1fr)}
-@media (max-width:1050px){.g-hero,.g-2{grid-template-columns:1fr}.g-kpi{grid-template-columns:repeat(2,1fr)}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0;position:relative}
-.card h2{font-size:15px;font-weight:600;margin:0}
-.card .sub{color:var(--muted);font-size:12px;margin-top:3px}
-.lbl{color:var(--muted);font-size:12px}
-.big{font-size:40px;font-weight:650;letter-spacing:-.02em;margin:6px 0 4px;white-space:nowrap}
-.pos{color:var(--ok)} .neg{color:var(--bad)}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:13px;font-weight:600}
-.pill.pos{background:var(--ok-soft)} .pill.neg{background:var(--bad-soft)}
-.bridge{margin-top:14px;border-top:1px solid var(--line)}
-.bridge .r{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.bridge .r span:first-child{color:var(--muted)}
-.bridge .r.tot{font-weight:650;border-bottom:0}
-.bridge .r.tot span:first-child{color:var(--fg)}
-.netbar{display:flex;gap:2px;height:12px;border-radius:999px;overflow:hidden;margin-top:10px}
-.netbar div{height:100%}
-.warnbox{margin-top:12px;border:1px solid rgba(245,179,1,.35);background:rgba(245,179,1,.07);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5}
-.warnbox b{color:var(--warn)}
-.ranges{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
-.ranges button{background:none;border:0;padding:6px 11px;border-radius:7px;cursor:pointer;color:var(--muted);font-weight:600;font-size:13px}
-.ranges button.on{background:var(--panel2);color:var(--fg);box-shadow:0 0 0 1px var(--line)}
-.ranges button:hover{color:var(--fg)}
+:root[data-theme=dark]{--bg:#141415;--panel:#1e1e20;--panel2:#29292c;--line:#323236;--fg:#ffffff;--muted:#a1a1a6;--faint:#6e6e73;--accent:#3d7bff;--accent-soft:rgba(61,123,255,.16);--ok:#22c55e;--ok-soft:rgba(34,197,94,.14);--bad:#ef4444;--bad-soft:rgba(239,68,68,.14);--warn:#f5b301;--warn-soft:rgba(245,179,1,.10)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input{font:inherit;color:inherit}
+h1,h2,h3,.big,.kv,.tot{font-family:"Inter Tight",Inter,ui-sans-serif,system-ui,sans-serif}
+a{color:var(--accent)}
+.app{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:22px 14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Inter Tight";font-weight:700;font-size:19px;padding:0 10px 18px}
+.brand .lg{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center}
+.brand .lg svg{stroke:#fff}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;color:var(--fg);text-decoration:none;font-weight:500;min-height:44px}
+.nav a svg{stroke:var(--accent);flex:none}
+.nav a:hover{background:var(--panel)}
+.nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.side-foot{margin-top:auto;padding:12px;border-radius:12px;background:var(--panel);font-size:12px;color:var(--muted)}
+.side-foot b{display:block;font-size:20px;color:var(--fg);font-family:"Inter Tight"}
+svg.i{width:20px;height:20px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+main{padding:26px 30px 70px;max-width:1280px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{margin:0;font-size:30px;line-height:1.1;font-weight:700}
+.st{color:var(--muted);font-size:13px;margin-top:6px;display:flex;align-items:baseline;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+.dot.live{background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}.dot.partial{background:var(--warn)}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:9px 14px;cursor:pointer;min-height:42px;display:inline-flex;align-items:center;gap:8px;color:var(--fg)}
+.btn svg{stroke:var(--accent)}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary svg{stroke:#fff}
+.btn:focus-visible,.nav a:focus-visible,.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page{display:none}.page.on{display:block}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.g12{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.mt{margin-top:16px}
+.card{background:var(--panel);border-radius:var(--radius);padding:20px}
+.card h2{font-size:17px;margin:0;font-weight:600}
+.sub,.lbl{color:var(--muted);font-size:13px}
+.sub{margin-top:2px}
+.kpi .lbl{display:flex;align-items:center;gap:8px}.kpi .lbl svg{stroke:var(--accent)}
+.kv{font-size:26px;font-weight:700;margin-top:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ks{font-size:13px;color:var(--muted);margin-top:2px}
+.hero{background:var(--accent);color:#fff}
+.hero .lbl,.hero .ks{color:rgba(255,255,255,.82)}.hero .lbl svg{stroke:#fff}
+.hero .kv{font-size:34px}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.hero .pos,.hero .neg{color:#fff}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:13px;font-weight:600}
+.pill.pos{background:var(--ok-soft)}.pill.neg{background:var(--bad-soft)}
+.hero .pill{background:rgba(255,255,255,.18)}
 .chead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.chg{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 6px;font-variant-numeric:tabular-nums}
-.chg .k{color:var(--muted);font-size:12px}
-.chg .v{font-size:18px;font-weight:650}
-.toggle{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:12px}
-.toggle label{display:flex;gap:5px;align-items:center;cursor:pointer}
-.chartbox{position:relative;height:330px}
-.kpi .v{font-size:22px;font-weight:650;margin-top:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.kpi .s{font-size:12px;color:var(--muted);margin-top:4px}
-.donutwrap{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:center;margin-top:12px}
-@media (max-width:600px){.donutwrap{grid-template-columns:1fr}}
-.donut{position:relative;height:240px}
+.seg{display:flex;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:3px;flex-wrap:wrap}
+.seg button{background:none;border:0;padding:6px 11px;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:600;font-size:13px;min-height:34px}
+.seg button.on{background:var(--accent);color:#fff}
+.chg{display:flex;gap:22px;flex-wrap:wrap;margin:12px 0 6px;font-variant-numeric:tabular-nums}
+.chg .k{color:var(--muted);font-size:12px}.chg .v{font-size:18px;font-weight:650}
+.toggle{display:flex;gap:14px;color:var(--muted);font-size:13px;flex-wrap:wrap}.toggle label{display:flex;gap:6px;align-items:center;cursor:pointer}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
+.chartbox{position:relative;height:320px}
+.donutwrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center;margin-top:12px}
+.donut{position:relative;height:200px}
 .donut .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
-.donut .center .t{font-size:12px;color:var(--muted)} .donut .center .n{font-size:20px;font-weight:650}
-.list{display:flex;flex-direction:column;gap:4px}
-.li{display:grid;grid-template-columns:12px 1fr auto auto;gap:10px;align-items:center;padding:8px 10px;border-radius:9px;cursor:pointer;font-variant-numeric:tabular-nums}
-.li:hover{background:var(--panel2)}
-.li .sw{width:12px;height:12px;border-radius:4px}
-.li .pc{color:var(--muted);min-width:48px;text-align:right}
-.li .chev{color:var(--faint)}
-.crumbs{display:flex;align-items:center;gap:8px;margin-top:10px;min-height:30px}
-.tabs{display:flex;gap:4px}
-.tabs button{background:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;color:var(--muted);font-size:12px;font-weight:600}
-.tabs button.on{color:var(--fg);background:var(--panel2)}
-.movers{display:flex;flex-direction:column;gap:6px;margin-top:12px}
-.mv{display:grid;grid-template-columns:90px 1fr 100px 70px;gap:10px;align-items:center;font-variant-numeric:tabular-nums;cursor:pointer;padding:4px 6px;border-radius:8px}
-.mv:hover{background:var(--panel2)}
-.mv .track{position:relative;height:16px}
-.mv .track .z{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line)}
-.mv .track .b{position:absolute;top:0;height:16px;border-radius:4px}
-.mv .r{text-align:right}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.donut .center .t{font-size:12px;color:var(--muted)}.donut .center .n{font-size:19px;font-weight:700;font-family:"Inter Tight"}
+.list{display:flex;flex-direction:column;gap:2px}
+.li{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer;font-variant-numeric:tabular-nums}
+.li:hover{background:var(--bg)}
+.li .sw{width:12px;height:12px;border-radius:4px}.li .pc{color:var(--muted);min-width:48px;text-align:right}
+.crumbs{display:flex;align-items:center;gap:8px;margin-top:10px;min-height:32px}
+.movers{display:flex;flex-direction:column;gap:4px;margin-top:12px}
+.mv{display:grid;grid-template-columns:110px minmax(0,1fr) 90px 66px;gap:10px;align-items:center;font-variant-numeric:tabular-nums;cursor:pointer;padding:5px 8px;border-radius:8px}
+.mv:hover{background:var(--bg)}
+.mv .track{position:relative;height:14px}.mv .track .z{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line)}
+.mv .track .b{position:absolute;top:0;height:14px;border-radius:4px}.mv .r{text-align:right}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th{color:var(--muted);font-weight:600;font-size:12px;cursor:pointer;user-select:none}
-th:hover{color:var(--fg)}
 th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
-tbody tr{cursor:pointer}
-tbody tr:hover td{background:var(--panel2)}
+tbody tr{cursor:pointer}tbody tr:hover td{background:var(--bg)}
 td.strong{font-weight:650}
 .tw{overflow-x:auto;margin-top:10px}
-.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px}
-.tag.lock{color:var(--warn);border-color:rgba(245,179,1,.4)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;background:var(--bg)}
+.tag.lock{color:var(--warn);border-color:var(--warn)}
+.rows .r{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.rows .r:last-child{border-bottom:0}
+.rows .nm b{display:block;font-weight:600}.rows .nm span{font-size:12px;color:var(--muted)}
+.bar{height:10px;background:var(--bg);border-radius:999px;overflow:hidden}.bar div{height:100%;border-radius:999px;background:var(--accent)}
+.rows .v{text-align:right;font-weight:600;min-width:86px}
+.acc{background:var(--panel);border-radius:var(--radius);padding:18px;cursor:pointer;border:2px solid transparent;transition:border-color .15s}
+.acc:hover,.acc.on{border-color:var(--accent)}
+.acc .h{display:flex;align-items:center;gap:12px}
+.acc .ic{width:40px;height:40px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-weight:700;color:var(--accent);font-family:"Inter Tight"}
+.acc .kv{font-size:24px}
+.split{display:flex;gap:2px;height:10px;border-radius:999px;overflow:hidden;margin-top:12px}.split div{height:100%}
+.goal{background:var(--panel);border-radius:var(--radius);padding:18px}
+.prog{height:12px;background:var(--bg);border-radius:999px;overflow:hidden;margin:12px 0 6px}.prog div{height:100%;background:var(--accent);border-radius:999px}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.note{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;background:var(--warn-soft)}
+.note b{color:var(--warn)}
+.empty{color:var(--muted);font-size:14px;padding:14px 0}
+.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.field label{font-size:13px;color:var(--muted)}
+.field input,.field select,select.sel{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;color:var(--fg)}
+select.sel{font-size:13px;padding:5px 8px;max-width:190px}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.small{font-size:13px;color:var(--muted);line-height:1.5}
+.modal{position:fixed;inset:0;background:rgba(10,12,18,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
 .modal[hidden]{display:none}
-.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:90vh;overflow:auto;padding:20px}
+.modal .box{background:var(--bg);border-radius:18px;width:min(760px,100%);max-height:90vh;overflow:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.18)}
 .modal .x{float:right}
-.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}
-.field input{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 11px;color:var(--fg);font:inherit}
-.small{font-size:12px;color:var(--muted);line-height:1.5}
-details{color:var(--muted);font-size:12px;margin-top:16px}
-details li{margin:5px 0}
-.status{font-size:12px;color:var(--muted)}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--faint);vertical-align:0}
-.dot.live{background:var(--ok);box-shadow:0 0 0 3px rgba(34,197,94,.18)}
-.dot.partial{background:var(--warn)}
-h1,h2,.big,.kpi .v,.chg .v,.donut .center .n,.liq .tot{font-family:"Inter Tight",Inter,ui-sans-serif,system-ui,sans-serif}
-header.top h1{font-size:26px;font-weight:700}
-header.top h1 i{font-style:normal;color:var(--accent)}
-.big{font-size:46px;font-weight:700}
-.card{border-color:var(--line);box-shadow:0 1px 0 rgba(255,255,255,.03) inset}
-.ranges button.on{background:var(--accent);color:#fff;box-shadow:none}
-.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.primary,.btn:focus-visible,.ranges button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-input[type=checkbox]{accent-color:var(--accent)}
-.liq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:22px;margin-top:14px;align-items:start}
-@media (max-width:800px){.liq{grid-template-columns:1fr}}
-.liq .tot{font-size:32px;font-weight:700;margin:4px 0}
-.liq .note{font-size:13px;color:var(--muted);line-height:1.5;margin-top:10px}
-.lbar{display:flex;gap:2px;height:14px;border-radius:999px;overflow:hidden;margin:12px 0 4px}
-.lrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.lrow:last-child{border-bottom:0}
-.lrow .nm b{display:block;font-weight:600}.lrow .nm span{font-size:12px;color:var(--muted)}
-.lrow .tr{height:10px;background:var(--panel2);border-radius:999px;overflow:hidden}.lrow .tr div{height:100%;border-radius:999px}
-.lrow .v{text-align:right;font-weight:600;min-width:84px}
-.lrow.out{opacity:.8}.lrow.out .nm b::after{content:" · fuori dal patrimonio";font-weight:400;color:var(--muted);font-size:12px}
-@media (max-width:600px){.wrap{padding:14px 12px 50px}.big{font-size:36px}.chg .v{font-size:16px}.ranges button{padding:6px 8px}.card{padding:14px}.mv{grid-template-columns:80px 1fr 78px 58px;gap:6px}.chartbox{height:260px}}
+.mnav{display:none;scrollbar-width:none}.mnav::-webkit-scrollbar{display:none}
+details{color:var(--muted);font-size:13px;margin-top:18px}details li{margin:5px 0}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g21,.g12{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  aside{display:none}
+  .mnav{display:flex;position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;gap:4px;padding:8px 10px;scroll-snap-type:x proximity}
+  .mnav a{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--fg);font-size:14px;font-weight:500;min-height:40px}
+  .mnav a svg{stroke:var(--accent)}
+  .mnav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  main{padding:16px 14px 60px}
+  .g3,.g2{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .g4{grid-template-columns:1fr 1fr}.kv{font-size:21px}.hero .kv{font-size:28px}
+  .top h1{font-size:25px}.card{padding:15px}
+  .donutwrap{grid-template-columns:1fr}.donut{height:190px}
+  .mv{grid-template-columns:84px minmax(0,1fr) 74px 56px;gap:6px;font-size:13px}
+  .rows .r{grid-template-columns:minmax(0,1fr) auto}.rows .bar{grid-column:1/-1;order:3}
+  .chartbox{height:250px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div>
-      <h1>Il mio <i>portafoglio</i></h1>
-      <div class="st"><span class="dot" id="liveDot"></span><span id="status">Carico i prezzi…</span></div>
+<div class="app">
+<aside>
+  <div class="brand"><span class="lg"><svg class="i" viewBox="0 0 24 24"><path d="M4 16l5-5 4 3 7-8"/></svg></span>Finance OS</div>
+  <nav class="nav" id="nav"></nav>
+  <div class="side-foot"><span>Patrimonio totale</span><b id="sideTot">—</b><span id="sideChg"></span></div>
+</aside>
+<div>
+<nav class="mnav" id="mnav"></nav>
+<main>
+  <div class="top">
+    <div><h1 id="pageTitle">Dashboard</h1><div class="st"><span class="dot" id="liveDot"></span><span id="status">Carico…</span></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="btnRefresh"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Aggiorna prezzi</button>
     </div>
-    <div style="display:flex;gap:8px">
-      <button class="btn" id="btnRefresh">↻ Aggiorna prezzi</button>
-      <button class="btn" id="btnSettings">⚙ Impostazioni</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <section class="page" id="p-dashboard">
+    <div class="grid g4">
+      <div class="card kpi hero"><div class="lbl"><svg class="i" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v9h14v-9"/></svg>Patrimonio totale</div><div class="kv" id="dTot">—</div><div class="ks"><span class="pill" id="dPnl">—</span> rispetto ai soldi messi</div></div>
+      <div class="card kpi"><div class="lbl"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Liquidità</div><div class="kv" id="dLiq">—</div><div class="ks" id="dLiqS">—</div></div>
+      <div class="card kpi"><div class="lbl"><svg class="i" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Investito</div><div class="kv" id="dInv">—</div><div class="ks" id="dInvS">—</div></div>
+      <div class="card kpi"><div class="lbl"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M17 7.5C17 5.6 14.8 4.5 12 4.5S7 5.6 7 7.5s2.2 3 5 3.5 5 1.6 5 3.5-2.2 3-5 3-5-1.1-5-3"/></svg>Debiti</div><div class="kv neg" id="dDebt">—</div><div class="ks" id="dDebtS">—</div></div>
     </div>
-  </header>
-
-  <div class="grid g-hero">
-    <section class="card">
-      <div class="lbl">Patrimonio netto, solo quello che è tuo</div>
-      <div class="big" id="hNet">—</div>
-      <div><span class="pill" id="hPnl">—</span> <span class="lbl">sul capitale versato di <span id="hVers">—</span></span></div>
-      <div class="bridge">
-        <div class="r"><span>Attivi lordi su tutte le piattaforme</span><span id="bGross">—</span></div>
-        <div class="r"><span>Meno prestito Nexo da restituire</span><span id="bDebt">—</span></div>
-        <div class="r tot"><span>Patrimonio netto</span><span id="bNet">—</span></div>
-      </div>
-      <div class="netbar" id="netbar"></div>
-      <div class="warnbox"><b>Prestito Nexo in scadenza il 25 dicembre 2026</b> (<span id="days">—</span>). Hai preso 7.249 USD dando in garanzia 0,186 BTC e li hai spostati su OKX: sono negli attivi lordi ma vanno restituiti. Quando lo chiudi ti tornano liberi i BTC a garanzia, oggi <span id="coll">—</span>, LTV <span id="ltv">—</span>.</div>
-    </section>
-
-    <section class="card">
-      <div class="chead">
-        <div>
-          <h2>Andamento del patrimonio</h2>
-          <div class="sub" id="chartSub">—</div>
+    <div class="grid g21 mt">
+      <div class="card">
+        <div class="chead">
+          <div><h2>Andamento del patrimonio</h2><div class="sub" id="chartSub">—</div></div>
+          <div class="seg" id="ranges"><button data-r="1D">1G</button><button data-r="1W">1S</button><button data-r="1M">1M</button><button data-r="3M">3M</button><button data-r="6M">6M</button><button data-r="1Y">1A</button><button data-r="ALL" class="on">Tutto</button></div>
         </div>
-        <div class="ranges" id="ranges">
-          <button data-r="1D">1G</button><button data-r="1W">1S</button><button data-r="1M">1M</button><button data-r="3M">3M</button><button data-r="6M">6M</button><button data-r="1Y">1A</button><button data-r="ALL" class="on">Tutto</button>
+        <div class="chg">
+          <div><div class="k">Variazione</div><div class="v" id="cAbs">—</div></div>
+          <div><div class="k">Rendimento</div><div class="v" id="cPct">—</div></div>
+          <div><div class="k">Soldi aggiunti o tolti</div><div class="v" id="cFlow">—</div></div>
+          <div><div class="k">Guadagno di mercato</div><div class="v" id="cMkt">—</div></div>
         </div>
+        <div class="toggle"><label><input type="checkbox" id="showVers" checked> Mostra soldi messi</label><label><input type="checkbox" id="showGross"> Lordo (prestito Nexo incluso)</label></div>
+        <div class="chartbox"><canvas id="mainChart"></canvas></div>
       </div>
-      <div class="chg">
-        <div><div class="k">Variazione nel periodo</div><div class="v" id="cAbs">—</div></div>
-        <div><div class="k">Rendimento %</div><div class="v" id="cPct">—</div></div>
-        <div><div class="k">Di cui soldi aggiunti o tolti</div><div class="v" id="cFlow">—</div></div>
-        <div><div class="k">Guadagno di mercato</div><div class="v" id="cMkt">—</div></div>
+      <div class="card">
+        <h2>Come è diviso</h2><div class="sub">Tocca una voce per i dettagli</div>
+        <div class="donut" style="height:210px;margin-top:12px"><canvas id="dashPie"></canvas><div class="center"><div class="t">Totale</div><div class="n" id="dashPieN">—</div></div></div>
+        <div class="list mt" id="dashPieList"></div>
       </div>
-      <div class="toggle"><label><input type="checkbox" id="showVers" checked> Mostra capitale versato</label><label><input type="checkbox" id="showGross"> Lordo (prestito incluso)</label></div>
-      <div class="chartbox"><canvas id="mainChart"></canvas></div>
-    </section>
-  </div>
-
-  <div class="grid g-kpi" style="margin-top:14px">
-    <section class="card kpi"><div class="lbl">Capitale netto versato</div><div class="v" id="kVers">—</div><div class="s">Versamenti meno prelievi e spese carta</div></section>
-    <section class="card kpi"><div class="lbl">Risultato totale</div><div class="v" id="kPnl">—</div><div class="s" id="kPnlP">—</div></section>
-    <section class="card kpi"><div class="lbl">Guadagno non realizzato</div><div class="v" id="kUnr">—</div><div class="s" id="kUnrP">—</div></section>
-    <section class="card kpi"><div class="lbl">Realizzato (titoli venduti)</div><div class="v" id="kReal">—</div><div class="s">Trade Republic, dividendi inclusi</div></section>
-    <section class="card kpi"><div class="lbl">Rendite incassate</div><div class="v" id="kRend">—</div><div class="s">Interessi, cashback, dividendi dal 2024</div></section>
-  </div>
-
-  <div class="grid g-2" style="margin-top:14px">
-    <section class="card">
-      <div class="chead">
-        <div><h2>Come è investito</h2><div class="sub">Tocca una fetta o una riga per vedere cosa c'è dentro</div></div>
-        <div class="tabs" id="allocTabs"><button data-g="c" class="on">Per tipo</button><button data-g="p">Per piattaforma</button></div>
-      </div>
-      <div class="crumbs" id="crumbs"></div>
-      <div class="donutwrap">
-        <div class="donut"><canvas id="donut"></canvas><div class="center"><div class="t" id="dT">Attivi lordi</div><div class="n" id="dN">—</div></div></div>
-        <div class="list" id="allocList"></div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Chi sale e chi scende</h2>
-      <div class="sub" id="moversSub">—</div>
-      <div class="movers" id="movers"></div>
-    </section>
-  </div>
-
-  <section class="card" style="margin-top:14px" id="liqCard">
-    <h2>Dove è la tua liquidità</h2>
-    <div class="sub">Contanti, depositi in euro e stablecoin su ogni conto</div>
-    <div class="liq">
-      <div>
-        <div class="lbl">Liquidità nel portafoglio</div>
-        <div class="tot" id="lTot">—</div>
-        <div class="lbar" id="lBar"></div>
-        <div class="note" id="lNote"></div>
-      </div>
-      <div id="lRows"></div>
+    </div>
+    <div class="grid g3 mt">
+      <div class="card"><h2>Spese del mese</h2><div class="sub" id="dSpSub">—</div><div class="kv" id="dSp">—</div><div class="rows mt" id="dSpCats"></div></div>
+      <div class="card"><h2>Scadenze</h2><div class="sub">Prossimi pagamenti</div><div class="rows mt" id="dDue"></div></div>
+      <div class="card"><h2>Obiettivi</h2><div class="sub">A che punto sei</div><div id="dGoals" class="mt"></div></div>
     </div>
   </section>
 
-  <section class="card" style="margin-top:14px">
-    <div class="chead"><div><h2>Posizioni aperte</h2><div class="sub">Tocca una riga per il dettaglio. Tocca un'intestazione per ordinare.</div></div></div>
-    <div class="tw"><table id="posTable">
-      <thead><tr><th data-k="n">Asset</th><th data-k="p">Piattaforma</th><th data-k="v">Valore</th><th data-k="d1">Oggi</th><th data-k="rng" id="thRange">Periodo</th><th data-k="pnl">Guadagno non realizzato</th><th data-k="pnlp">%</th><th data-k="q">Quantità</th><th data-k="px">Prezzo</th><th data-k="w">Peso</th></tr></thead>
-      <tbody></tbody>
-    </table></div>
+  <!-- CONTI -->
+  <section class="page" id="p-conti">
+    <div class="grid g3" id="accCards"></div>
+    <div class="card mt" id="accDetail"><h2 id="adTitle">—</h2><div class="sub" id="adSub">—</div><div class="tw"><table id="adTable"><thead><tr><th>Asset</th><th>Tipo</th><th>Valore</th><th>Quantità</th><th>Prezzo</th><th>Guadagno</th><th>Peso nel conto</th></tr></thead><tbody></tbody></table></div></div>
   </section>
 
-  <div class="grid g-2" style="margin-top:14px">
-    <section class="card">
-      <h2>Rendite di ogni mese</h2><div class="sub">Interessi, dividendi, cashback, reward e saveback</div>
-      <div class="chartbox" style="height:240px;margin-top:10px"><canvas id="rendChart"></canvas></div>
-    </section>
-    <section class="card">
-      <h2>Posizioni chiuse</h2><div class="sub">Titoli venduti su Trade Republic · totale <span id="realTot">—</span></div>
-      <div class="tw"><table id="closedTable"><thead><tr><th>Titolo</th><th>Chiusa il</th><th>Investito</th><th>Incassato</th><th>Risultato</th></tr></thead><tbody></tbody></table></div>
-    </section>
-  </div>
+  <!-- INVESTIMENTI -->
+  <section class="page" id="p-investimenti">
+    <div class="grid g4">
+      <div class="card kpi"><div class="lbl">Valore investimenti</div><div class="kv" id="iVal">—</div><div class="ks">ETF, azioni e crypto</div></div>
+      <div class="card kpi"><div class="lbl">Guadagno non realizzato</div><div class="kv" id="kUnr">—</div><div class="ks" id="kUnrP">—</div></div>
+      <div class="card kpi"><div class="lbl">Realizzato (titoli venduti)</div><div class="kv" id="kReal">—</div><div class="ks">Trade Republic, dividendi inclusi</div></div>
+      <div class="card kpi"><div class="lbl">Oggi</div><div class="kv" id="iDay">—</div><div class="ks">Variazione delle ultime 24 ore</div></div>
+    </div>
+    <div class="grid g2 mt">
+      <div class="card">
+        <div class="chead"><div><h2>Come è investito</h2><div class="sub">Tocca una fetta o una riga per aprirla</div></div>
+          <div class="seg" id="allocTabs"><button data-g="c" class="on">Per tipo</button><button data-g="p">Per conto</button></div></div>
+        <div class="crumbs" id="crumbs"></div>
+        <div class="donutwrap"><div class="donut"><canvas id="donut"></canvas><div class="center"><div class="t" id="dT">Totale</div><div class="n" id="dN">—</div></div></div><div class="list" id="allocList"></div></div>
+      </div>
+      <div class="card"><h2>Chi sale e chi scende</h2><div class="sub" id="moversSub">—</div><div class="movers" id="movers"></div></div>
+    </div>
+    <div class="card mt">
+      <h2>Posizioni</h2><div class="sub">Tocca una riga per il grafico. Tocca un'intestazione per ordinare. Il periodo segue il grafico della Dashboard.</div>
+      <div class="tw"><table id="posTable"><thead><tr><th data-k="n">Asset</th><th data-k="p">Conto</th><th data-k="v">Valore</th><th data-k="d1">Oggi</th><th data-k="rng" id="thRange">Periodo</th><th data-k="pnl">Guadagno</th><th data-k="pnlp">%</th><th data-k="q">Quantità</th><th data-k="px">Prezzo</th><th data-k="w">Peso</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card mt"><h2>Posizioni chiuse</h2><div class="sub">Titoli venduti su Trade Republic · totale <span id="realTot">—</span></div>
+      <div class="tw"><table id="closedTable"><thead><tr><th>Titolo</th><th>Chiusa il</th><th>Investito</th><th>Incassato</th><th>Risultato</th></tr></thead><tbody></tbody></table></div></div>
+  </section>
 
-  <details>
-    <summary>Come sono calcolati i numeri</summary>
-    <ul>
-      <li>Le quantità vengono dagli export di Trade Republic, Nexo, OKX e Crypto.com fino al 7–14 dicembre 2026. Le nuove operazioni le aggiungo io quando me le scrivi: il sito si aggiorna allo stesso link in circa un minuto.</li>
-      <li>Prezzi: crypto live da CoinGecko, ETF e azioni live da Alpha Vantage con la tua chiave (ultimi 100 giorni giornalieri, prima dai prezzi delle tue operazioni). Cambio euro/dollaro della BCE. I dati del portafoglio sono criptati: senza codice il file non si legge.</li>
-      <li>Capitale netto versato: bonifici e acquisti in euro, BTC ed ETH arrivati da fuori su Nexo, meno prelievi e spese con la carta. Il prestito Nexo non è capitale tuo.</li>
-      <li>"Guadagno di mercato" nel periodo = variazione del patrimonio netto meno i soldi aggiunti o tolti nello stesso periodo.</li>
-      <li>"Chi sale e chi scende" e la colonna Periodo misurano quanto è cambiato il prezzo nel periodo scelto, applicato alle quantità che hai oggi.</li>
-    </ul>
-  </details>
+  <!-- ENTRATE -->
+  <section class="page" id="p-entrate">
+    <div class="grid g4">
+      <div class="card kpi"><div class="lbl">Rendite quest'anno</div><div class="kv pos" id="eYear">—</div><div class="ks">Interessi, dividendi, cashback e reward</div></div>
+      <div class="card kpi"><div class="lbl">Media al mese</div><div class="kv" id="eAvg">—</div><div class="ks">Ultimi 12 mesi</div></div>
+      <div class="card kpi"><div class="lbl">Totale dal 2024</div><div class="kv" id="eAll">—</div><div class="ks">Tutte le rendite incassate</div></div>
+      <div class="card kpi"><div class="lbl">Soldi messi da parte</div><div class="kv" id="eSav">—</div><div class="ks">Versati negli ultimi 12 mesi</div></div>
+    </div>
+    <div class="grid g21 mt">
+      <div class="card"><h2>Rendite di ogni mese</h2><div class="sub">Interessi, dividendi, cashback, reward e saveback</div><div class="chartbox" style="height:280px;margin-top:10px"><canvas id="rendChart"></canvas></div></div>
+      <div class="card"><h2>Da dove arrivano</h2><div class="sub">Dal 2024</div><div class="rows mt" id="eTypes"></div></div>
+    </div>
+    <div class="card mt"><h2>Soldi messi da parte ogni mese</h2><div class="sub">Versamenti sui conti di investimento meno prelievi e spese con la carta</div><div class="chartbox" style="height:240px;margin-top:10px"><canvas id="savChart"></canvas></div>
+      <p class="small">Lo stipendio arriva su BBVA e non è nei file che ho. Se vuoi vederlo qui, dimmi quanto entra ogni mese o mandami l'estratto conto.</p></div>
+  </section>
+
+  <!-- SPESE -->
+  <section class="page" id="p-spese">
+    <div class="grid g4">
+      <div class="card kpi"><div class="lbl">Questo mese</div><div class="kv" id="sMonth">—</div><div class="ks" id="sMonthS">—</div></div>
+      <div class="card kpi"><div class="lbl">Media al mese</div><div class="kv" id="sAvg">—</div><div class="ks">Ultimi 12 mesi</div></div>
+      <div class="card kpi"><div class="lbl">Quest'anno</div><div class="kv" id="sYear">—</div><div class="ks" id="sYearS">—</div></div>
+      <div class="card kpi"><div class="lbl">Rata auto</div><div class="kv">500 €</div><div class="ks">Ogni mese, non nella carta</div></div>
+    </div>
+    <div class="grid g21 mt">
+      <div class="card"><h2>Spese di ogni mese</h2><div class="sub">Carta Trade Republic. Tocca una barra per vedere quel mese.</div><div class="chartbox" style="height:280px;margin-top:10px"><canvas id="spChart"></canvas></div></div>
+      <div class="card"><h2>Per categoria</h2><div class="sub" id="sCatSub">—</div><div class="rows mt" id="sCats"></div></div>
+    </div>
+    <div class="card mt">
+      <div class="chead"><div><h2>Movimenti</h2><div class="sub">Cambia la categoria dal menu: la ricordo su questo dispositivo. Dimmela in chat e la salvo per sempre.</div></div>
+        <select class="sel" id="sMonthSel" aria-label="Mese"></select></div>
+      <div class="tw"><table id="spTable"><thead><tr><th>Data</th><th>Dove</th><th>Importo</th><th style="text-align:left">Categoria</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- DEBITI -->
+  <section class="page" id="p-debiti">
+    <div class="grid g3">
+      <div class="card kpi"><div class="lbl">Debiti noti</div><div class="kv neg" id="bTot">—</div><div class="ks">Prestito Nexo. Il residuo dell'auto non è ancora inserito.</div></div>
+      <div class="card kpi"><div class="lbl">Rate al mese</div><div class="kv" id="bRate">500 €</div><div class="ks">Prestito auto</div></div>
+      <div class="card kpi"><div class="lbl">Prossima scadenza</div><div class="kv" id="bNext">—</div><div class="ks">Restituzione prestito Nexo</div></div>
+    </div>
+    <div class="grid g2 mt" id="debtCards"></div>
+  </section>
+
+  <!-- OBIETTIVI -->
+  <section class="page" id="p-obiettivi">
+    <div class="grid g2" id="goalCards"></div>
+    <div class="card mt">
+      <h2>Nuovo obiettivo</h2><div class="sub">Resta salvato su questo dispositivo. Dimmelo in chat e lo aggiungo su tutti.</div>
+      <form class="form mt" id="goalForm">
+        <div class="field"><label for="gName">Nome</label><input id="gName" required placeholder="Es. Viaggio in Giappone"></div>
+        <div class="field"><label for="gTarget">Obiettivo €</label><input id="gTarget" type="number" min="1" step="1" required></div>
+        <div class="field"><label for="gHave">Già messi da parte €</label><input id="gHave" type="number" min="0" step="1" value="0"></div>
+        <div class="field"><label for="gDate">Entro il</label><input id="gDate" type="date"></div>
+        <button class="btn primary" type="submit" style="margin-bottom:10px">Aggiungi</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- IMPOSTAZIONI -->
+  <section class="page" id="p-impostazioni">
+    <div class="grid g2">
+      <div class="card">
+        <h2>Prezzi live</h2>
+        <div class="field"><label for="avKey">Chiave Alpha Vantage (ETF e azioni)</label><input id="avKey" autocomplete="off" placeholder="Incolla qui la chiave"></div>
+        <div class="field"><label for="cgKey">Chiave demo CoinGecko (facoltativa)</label><input id="cgKey" autocomplete="off" placeholder="CG-…"></div>
+        <p class="small">Le chiavi restano solo su questo dispositivo. Alpha Vantage gratis dà 25 richieste al giorno: l'app tiene in memoria i prezzi per risparmiarle.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="saveKeys">Salva e aggiorna</button><button class="btn" id="clearCache">Svuota memoria prezzi</button></div>
+      </div>
+      <div class="card">
+        <h2>Aspetto e sicurezza</h2>
+        <div class="field"><label>Tema</label><div class="seg" id="themeSeg" style="width:max-content"><button data-t="light">Chiaro</button><button data-t="dark">Scuro</button></div></div>
+        <p class="small">I dati del sito sono criptati. "Blocca questo dispositivo" cancella il codice salvato qui: alla prossima apertura te lo richiede.</p>
+        <button class="btn" id="forget">Blocca questo dispositivo</button>
+        <p class="small mt">Per aggiungere acquisti, vendite, spese o obiettivi in modo permanente, scrivimelo in chat: aggiorno il sito e in circa un minuto lo vedi qui.</p>
+      </div>
+    </div>
+    <details><summary>Come sono calcolati i numeri</summary><ul>
+      <li>Patrimonio totale = tutto quello che hai su Trade Republic, Nexo, OKX, Crypto.com e BBVA, meno il prestito Nexo. Il prestito auto non è sottratto finché non mi dici il residuo.</li>
+      <li>Soldi messi = bonifici e acquisti in euro, BTC ed ETH arrivati da fuori, meno prelievi e spese con la carta. BBVA è contato dal 14 dicembre 2026, con il saldo di 2.650 €.</li>
+      <li>Prezzi: crypto live da CoinGecko, ETF e azioni live da Alpha Vantage con la tua chiave, cambio euro/dollaro della BCE.</li>
+      <li>Le categorie delle spese sono proposte in base al tipo di negozio e si possono cambiare.</li>
+    </ul></details>
+  </section>
+</main>
+</div>
 </div>
 
-<div class="modal" id="mSettings" hidden><div class="box">
-  <button class="btn x" data-close>✕</button>
-  <h2 style="margin:0 0 6px">Impostazioni prezzi</h2>
-  <p class="small">Le chiavi restano solo in questo browser (localStorage), non vengono inviate altrove.</p>
-  <div class="field"><label>Chiave Alpha Vantage (ETF e azioni live e storici)</label><input id="avKey" placeholder="es. ABCD1234…" autocomplete="off"><span class="small">Gratis su <a href="https://www.alphavantage.co/support/#api-key" target="_blank" rel="noopener" style="color:var(--accent)">alphavantage.co</a>. Il piano gratuito dà 25 chiamate al giorno: l'app le risparmia tenendo in memoria i dati.</span></div>
-  <div class="field"><label>Chiave demo CoinGecko (facoltativa)</label><input id="cgKey" placeholder="CG-…" autocomplete="off"><span class="small">Senza chiave funziona lo stesso, ma con limiti più bassi.</span></div>
-  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="forget">Blocca questo dispositivo</button><button class="btn" id="clearCache">Svuota memoria prezzi</button><button class="btn primary" id="saveKeys">Salva e aggiorna</button></div>
+<div class="modal" id="mAsset" hidden><div class="box">
+  <button class="btn x" data-close aria-label="Chiudi">✕</button>
+  <h2 id="maTitle" style="margin:0">—</h2><div class="sub" id="maSub">—</div>
+  <div class="chg" id="maChg"></div>
+  <div class="chartbox" style="height:250px"><canvas id="assetChart"></canvas></div>
+  <div class="tw"><table id="maTable"><thead><tr><th>Conto</th><th>Stato</th><th>Quantità</th><th>Valore</th><th>Costo</th><th>Guadagno</th></tr></thead><tbody></tbody></table></div>
 </div></div>
-<div class="modal" id="mLock" hidden style="background:var(--bg)"><div class="box" style="width:min(420px,100%)">
-  <h2 style="margin:0 0 6px">Il mio portafoglio</h2>
+<div class="modal" id="mLock" hidden style="background:var(--bg)"><div class="box" style="width:min(420px,100%);background:var(--panel);box-shadow:none">
+  <div class="brand" style="padding:0 0 12px"><span class="lg"><svg class="i" viewBox="0 0 24 24"><path d="M4 16l5-5 4 3 7-8"/></svg></span>Finance OS</div>
   <p class="small">Inserisci il codice per sbloccare i tuoi dati. Lo chiedo solo la prima volta su questo dispositivo.</p>
-  <form id="lockForm"><div class="field"><input id="lockPass" type="password" autocomplete="current-password" placeholder="Codice" style="font-size:16px"></div>
+  <form id="lockForm"><div class="field"><input id="lockUser" autocomplete="username" value="riccardo" hidden><input id="lockPass" type="password" autocomplete="current-password" placeholder="Codice"></div>
   <div class="small" id="lockErr" style="color:var(--bad);min-height:18px"></div>
   <div style="display:flex;justify-content:flex-end"><button class="btn primary" type="submit">Sblocca</button></div></form>
 </div></div>
-<div class="modal" id="mAsset" hidden><div class="box">
-  <button class="btn x" data-close>✕</button>
-  <h2 id="maTitle" style="margin:0">—</h2>
-  <div class="sub" id="maSub">—</div>
-  <div class="chg" id="maChg"></div>
-  <div class="chartbox" style="height:260px"><canvas id="assetChart"></canvas></div>
-  <div class="tw"><table id="maTable"><thead><tr><th>Piattaforma</th><th>Stato</th><th>Quantità</th><th>Valore</th><th>Costo</th><th>Guadagno</th></tr></thead><tbody></tbody></table></div>
-</div></div>
 
+<script>try{const t=localStorage.getItem('pftheme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script src="chart.umd.js"></script>
 <script>
 window.startApp = function(DATA){
 'use strict';
-const PAL = ['#338ced','#e76624','#9887ef','#d28e05','#e24d8b','#00a888','#eb6263','#0aac23'];
+const PAL = ['#338ced','#e76624','#9887ef','#d28e05','#e24d8b'];
 const CLASS_ORDER = ['ETF','Azioni','Crypto','Stablecoin','Liquidità'];
-const PLAT_ORDER = ['Trade Republic','Nexo','OKX','Crypto.com'];
+const PLAT_ORDER = ['Trade Republic','Nexo','OKX','Crypto.com','BBVA'];
 const CG = {BTC:'bitcoin',ETH:'ethereum',SOL:'solana',NEXO:'nexo',DOGE:'dogecoin',CRO:'crypto-com-chain',XRP:'ripple',FET:'fetch-ai',TAO:'bittensor',VVS:'vvs-finance'};
 const CG_HIST = ['BTC','ETH','SOL','NEXO','DOGE','CRO','FET','TAO'];
 const CG_INTRA = ['BTC','SOL','NEXO','DOGE','CRO','TAO','FET'];
@@ -475,6 +540,7 @@ async function loadAv(force){
   if(ok) live.av=true;
 }
 
+
 // ---------- UI: stato
 let RANGE='ALL', GROUP='c', DRILL=null, SORT={k:'v',dir:-1};
 function setStatus(msg){ $('status').textContent=msg; }
@@ -488,33 +554,22 @@ function liveState(){
   setStatus(t+' · '+parts.join(' · '));
 }
 
-// ---------- hero e KPI
-function renderHero(){
-  const P = positionsNow();
-  const net = P.gross - P.debt, now=Date.now();
-  const vers = versAt(now);
-  const pnl = net - vers;
-  setTxt('hNet', eur(net));
-  const hp=$('hPnl'); hp.textContent = sgn(pnl)+' ('+fP.format(pnl/vers)+')'; hp.className='pill '+cls(pnl);
-  setTxt('hVers', eur(vers));
-  setTxt('bGross', eur(P.gross)); setTxt('bDebt', '− '+eur(P.debt)); setTxt('bNet', eur(net));
-  const nb=$('netbar'); nb.replaceChildren();
-  [[net,PAL[0]],[P.debt,'#4a4a4f']].forEach(([v,c])=>{ const d=document.createElement('div'); d.style.width=(v/P.gross*100)+'%'; d.style.background=c; d.title=eur(v); nb.appendChild(d); });
-  const g = Math.round((NEXO_DUE - Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()))/DAY);
-  $('days').textContent = g>1 ? 'tra '+g+' giorni' : g===1 ? 'domani' : g===0 ? 'oggi' : 'scaduto da '+(-g)+' giorni';
-  const coll = P.rows.filter(r=>r.s==='Bloccato a garanzia').reduce((s,r)=>s+r.v,0);
-  $('coll').textContent = eur(coll); $('ltv').textContent = fP0.format(P.debt/coll);
-  setTxt('kVers', eur(vers));
-  setTxt('kPnl', sgn(pnl), cls(pnl)); $('kPnlP').textContent = fP.format(pnl/vers)+' sul capitale versato';
-  const open = P.rows.filter(r=>r.pnl!==null);
-  const unr = open.reduce((s,r)=>s+r.pnl,0), cost=open.reduce((s,r)=>s+r.cost,0);
-  setTxt('kUnr', sgn(unr), cls(unr)); $('kUnrP').textContent = fP.format(unr/cost)+' su '+eur(cost)+' di costo';
-  const real = DATA.closed.reduce((s,c)=>s+c.pnl,0);
-  setTxt('kReal', sgn(real), cls(real)); setTxt('realTot', sgn(real), cls(real));
-  const rend = DATA.rendite.reduce((s,r)=>s+r[2],0);
-  setTxt('kRend', eur(rend));
-  return P;
+// ---------- tema e colori dei grafici
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let gridColor='#e3e5ea';
+function chartTheme(){
+  gridColor = cssv('--line'); Chart.defaults.color = cssv('--muted');
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  const tt=Chart.defaults.plugins.tooltip; tt.backgroundColor=cssv('--fg'); tt.titleColor=cssv('--bg'); tt.bodyColor=cssv('--bg'); tt.padding=10; tt.cornerRadius=8; tt.borderWidth=0;
 }
+chartTheme();
+const OK = () => cssv('--ok'), BAD = () => cssv('--bad');
+const el = (tag, cls, text) => { const e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; };
+const monthLab = k => { const [y,m]=k.split('-'); return new Date(Date.UTC(+y,+m-1,15)).toLocaleDateString('it-IT',{month:'short',year:'2-digit'}); };
+const monthLong = k => { const [y,m]=k.split('-'); const s=new Date(Date.UTC(+y,+m-1,15)).toLocaleDateString('it-IT',{month:'long',year:'numeric'}); return s[0].toUpperCase()+s.slice(1); };
+const todayKey = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); };
+const lsGet = (k, d) => { try{ const v=JSON.parse(localStorage.getItem(k)); return v===null? d : v; }catch(e){ return d; } };
+const lsSet = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
 
 // ---------- grafico principale
 const RANGES = {'1D':{ms:DAY,step:15*60e3,cg:'1',lab:'ultime 24 ore'},'1W':{ms:7*DAY,step:2*3600e3,lab:'ultima settimana'},'1M':{ms:30*DAY,step:DAY/2,cg:'90',lab:'ultimo mese'},'3M':{ms:91*DAY,step:DAY,cg:'90',lab:'ultimi 3 mesi'},'6M':{ms:182*DAY,step:DAY,lab:'ultimi 6 mesi'},'1Y':{ms:365*DAY,step:DAY,lab:'ultimo anno'},'ALL':{ms:null,step:2*DAY,lab:'da quando hai iniziato (gennaio 2024)'}};
@@ -526,25 +581,23 @@ function points(){
   return out;
 }
 let mainChart, donutChart, rendChart, assetChart;
-const gridColor='#2a2a2d', tickColor='#8e8e93';
-Chart.defaults.color = tickColor; Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
 function renderMain(){
   const pts = points();
   const first=pts[0], last=pts[pts.length-1];
   const dv = last.v-first.v, dc = last.c-first.c, mkt = dv-dc;
-  const up = mkt>=0, col = up ? '#22c55e' : '#ef4444';
+  const up = mkt>=0, col = up ? OK() : BAD();
   setTxt('cAbs', sgn(dv), cls(dv)); { const base=first.v+Math.max(dc,0); setTxt('cPct', base>0? fP.format(mkt/base) : '—', cls(mkt)); }
   setTxt('cFlow', sgn(dc)); setTxt('cMkt', sgn(mkt), cls(mkt));
-  $('chartSub').textContent = ($('showGross').checked ? 'Attivi lordi' : 'Patrimonio netto')+', '+RANGES[RANGE].lab;
+  $('chartSub').textContent = ($('showGross').checked ? 'Totale lordo' : 'Patrimonio totale')+', '+RANGES[RANGE].lab;
   const withTime = RANGE==='1D'||RANGE==='1W';
   const ctx=$('mainChart').getContext('2d');
   const grad = ctx.createLinearGradient(0,0,0,320); grad.addColorStop(0, up?'rgba(34,197,94,.28)':'rgba(239,68,68,.28)'); grad.addColorStop(1,'rgba(0,0,0,0)');
-  const ds = [{label:$('showGross').checked?'Attivi lordi':'Patrimonio netto', data:pts.map(p=>({x:p.t,y:p.v})), borderColor:col, backgroundColor:grad, fill:true, borderWidth:2, pointRadius:0, pointHoverRadius:5, pointHoverBackgroundColor:col, pointHoverBorderColor:'#1d1d1f', pointHoverBorderWidth:2, tension:0.25}];
-  if($('showVers').checked) ds.push({label:'Capitale versato', data:pts.map(p=>({x:p.t,y:p.c})), borderColor:'#a1a1a6', borderDash:[6,4], borderWidth:1.5, pointRadius:0, pointHoverRadius:0, fill:false, stepped:true});
+  const ds = [{label:$('showGross').checked?'Totale lordo':'Patrimonio totale', data:pts.map(p=>({x:p.t,y:p.v})), borderColor:col, backgroundColor:grad, fill:true, borderWidth:2, pointRadius:0, pointHoverRadius:5, pointHoverBackgroundColor:col, pointHoverBorderColor:cssv('--panel'), pointHoverBorderWidth:2, tension:0.25}];
+  if($('showVers').checked) ds.push({label:'Soldi messi', data:pts.map(p=>({x:p.t,y:p.c})), borderColor:cssv('--muted'), borderDash:[6,4], borderWidth:1.5, pointRadius:0, pointHoverRadius:0, fill:false, stepped:true});
   const cfg = {type:'line', data:{datasets:ds}, options:{responsive:true, maintainAspectRatio:false, animation:{duration:450}, interaction:{mode:'index',intersect:false},
     scales:{x:{type:'linear', min:pts[0].t, max:last.t, grid:{display:false}, ticks:{maxTicksLimit:7, callback:v=>new Date(v).toLocaleDateString('it-IT', withTime? (RANGE==='1D'?{hour:'2-digit',minute:'2-digit'}:{weekday:'short',day:'numeric'}) : (RANGE==='ALL'||RANGE==='1Y'?{month:'short',year:'2-digit'}:{day:'numeric',month:'short'}))}},
             y:{grid:{color:gridColor}, border:{display:false}, ticks:{callback:v=>(v/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+'k €'}}},
-    plugins:{legend:{display:false}, tooltip:{backgroundColor:'#262628',borderColor:'#3a3a3e',borderWidth:1,padding:10,titleColor:'#ffffff',bodyColor:'#d1d1d6',
+    plugins:{legend:{display:false}, tooltip:{
       callbacks:{title:it=>dfmt(it[0].parsed.x, withTime), label:it=>' '+it.dataset.label+': '+eur(it.parsed.y), afterBody:it=>{ const v=it[0].parsed.y; const d=v-first.v; return ['Da inizio periodo: '+sgn(d)]; }}}}}};
   if(mainChart){ mainChart.data=cfg.data; mainChart.options=cfg.options; mainChart.update(); } else mainChart = new Chart(ctx, cfg);
 }
@@ -565,10 +618,10 @@ function renderAlloc(P){
   const g=groups(P); const tot=g.reduce((s,x)=>s+x.v,0);
   const order = DRILL ? g.map(x=>x.k) : (GROUP==='c'? CLASS_ORDER : PLAT_ORDER);
   const colorOf = k => PAL[order.indexOf(k) % PAL.length];
-  $('dT').textContent = DRILL || 'Attivi lordi'; $('dN').textContent = eur(tot);
+  $('dT').textContent = DRILL || 'Totale'; $('dN').textContent = eur(tot);
   const cr=$('crumbs'); cr.replaceChildren();
   if(DRILL){ const b=document.createElement('button'); b.className='btn'; b.textContent='← Tutto'; b.onclick=()=>{DRILL=null; renderAlloc(positionsNow());}; const s=document.createElement('span'); s.className='lbl'; s.textContent=DRILL+' · '+g.length+' asset'; cr.append(b,s); }
-  else { const s=document.createElement('span'); s.className='lbl'; s.textContent='Totale attivi lordi '+eur(tot)+', prestito Nexo incluso'; cr.append(s); }
+  else { const s=document.createElement('span'); s.className='lbl'; s.textContent='Totale '+eur(tot)+', BBVA e soldi del prestito Nexo inclusi'; cr.append(s); }
   const list=$('allocList'); list.replaceChildren();
   g.forEach(x=>{
     const li=document.createElement('div'); li.className='li';
@@ -580,9 +633,9 @@ function renderAlloc(P){
     li.onclick = ()=>{ if(DRILL){ openAsset(x.a); } else { DRILL=x.k; renderAlloc(positionsNow()); } };
     list.appendChild(li);
   });
-  const cfg={type:'doughnut', data:{labels:g.map(x=>x.k), datasets:[{data:g.map(x=>x.v), backgroundColor:g.map(x=>colorOf(x.k)), borderColor:'#1d1d1f', borderWidth:3, hoverOffset:10, borderRadius:4}]},
+  const cfg={type:'doughnut', data:{labels:g.map(x=>x.k), datasets:[{data:g.map(x=>x.v), backgroundColor:g.map(x=>colorOf(x.k)), borderColor:cssv('--panel'), borderWidth:3, hoverOffset:10, borderRadius:4}]},
     options:{responsive:true, maintainAspectRatio:false, cutout:'68%', animation:{duration:400},
-      plugins:{legend:{display:false}, tooltip:{backgroundColor:'#262628',borderColor:'#3a3a3e',borderWidth:1,callbacks:{label:it=>' '+it.label+': '+eur(it.parsed)+' ('+fP0.format(it.parsed/tot)+')'}}},
+      plugins:{legend:{display:false}, tooltip:{callbacks:{label:it=>' '+it.label+': '+eur(it.parsed)+' ('+fP0.format(it.parsed/tot)+')'}}},
       onClick:(ev,els)=>{ if(!els.length) return; const x=g[els[0].index]; if(DRILL) openAsset(x.a); else { DRILL=x.k; renderAlloc(positionsNow()); } },
       onHover:(ev,els)=>{ ev.native.target.style.cursor = els.length? 'pointer':'default'; }}};
   if(donutChart){ donutChart.data=cfg.data; donutChart.options=cfg.options; donutChart.update(); } else donutChart=new Chart($('donut'), cfg);
@@ -646,7 +699,7 @@ function openAsset(a){
   const p0=priceAt(a,t0), p1=priceAt(a,t1);
   [['Valore',eur(v),''],['Prezzo nel periodo',p0? fP.format((p1-p0)/p0):'—', cls(p1-p0)],['Effetto sul tuo valore',sgn(q*(p1-p0)), cls(p1-p0)]].forEach(([k,val,c])=>{ const d=document.createElement('div'); const kk=document.createElement('div'); kk.className='k'; kk.textContent=k; const vv=document.createElement('div'); vv.className='v '+c; vv.textContent=val; d.append(kk,vv); chg.appendChild(d); });
   const step=RANGES[RANGE].step, pts=[]; for(let t=t0;t<t1;t+=step) pts.push({x:t,y:priceAt(a,t)}); pts.push({x:t1,y:p1});
-  const col = p1>=p0 ? '#22c55e':'#ef4444';
+  const col = p1>=p0 ? OK() : BAD();
   const withTime = RANGE==='1D'||RANGE==='1W';
   const cfg={type:'line',data:{datasets:[{data:pts,borderColor:col,borderWidth:2,pointRadius:0,pointHoverRadius:4,fill:true,backgroundColor:p1>=p0?'rgba(34,197,94,.12)':'rgba(239,68,68,.12)',tension:.25}]},
     options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{x:{type:'linear',min:t0,max:t1,grid:{display:false},ticks:{maxTicksLimit:6,callback:x=>new Date(x).toLocaleDateString('it-IT',withTime?{day:'numeric',month:'short'}:{month:'short',year:'2-digit'})}},y:{grid:{color:gridColor},ticks:{callback:y=>fpx(y)}}},
@@ -659,55 +712,267 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.m
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m) m.hidden=true; }));
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.modal').forEach(m=>m.hidden=true); });
 
-// ---------- rendite e chiuse
-function renderRendite(){
-  const m=new Map(); DATA.rendite.forEach(([mese,tipo,v])=>m.set(mese,(m.get(mese)||0)+v));
-  const lab=Array.from(m.keys()).sort();
-  const cfg={type:'bar',data:{labels:lab.map(x=>{const [y,mm]=x.split('-'); return new Date(Date.UTC(+y,+mm-1,15)).toLocaleDateString('it-IT',{month:'short',year:'2-digit'});}),datasets:[{data:lab.map(k=>m.get(k)),backgroundColor:'#22c55e',borderRadius:4,maxBarThickness:22}]},
-    options:{responsive:true,maintainAspectRatio:false,scales:{x:{grid:{display:false},ticks:{maxTicksLimit:8}},y:{grid:{color:gridColor},ticks:{callback:v=>v+' €'}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:it=>' '+fE2.format(it.parsed.y)}}}}};
-  rendChart=new Chart($('rendChart'),cfg);
-  const tb=$('closedTable').tBodies[0];
-  DATA.closed.slice().sort((a,b)=>b.pnl-a.pnl).forEach(c=>{ const tr=document.createElement('tr'); [c.titolo, new Date(c.chiusura).toLocaleDateString('it-IT'), eur(c.investito), eur(c.incassato), sgn(c.pnl)].forEach((t,i)=>{ const e=document.createElement('td'); e.textContent=t; if(i===4) e.className=cls(c.pnl); tr.appendChild(e); }); tb.appendChild(tr); });
-}
 
-// ---------- liquidità
-const LIQ_NOTE={'Nexo|EUR':'Deposito vincolato in euro','OKX|USDC':"Dollari digitali, arrivano dal prestito Nexo · rende circa l'8% l'anno",'OKX|EUR':"Euro sul conto OKX · rende circa l'8% l'anno",'Trade Republic|EUR':'Contanti sul conto titoli'};
-const PLAT_COL={'Trade Republic':PAL[0],'Nexo':PAL[1],'OKX':PAL[2],'Crypto.com':PAL[3]};
-function renderLiq(P){
-  const items=P.rows.filter(r=>(r.c==='Liquidità'||r.c==='Stablecoin') && r.v>0.5).map(r=>({name:r.p+(r.a==='USDC'?' · USDC':' · Euro'), note:LIQ_NOTE[r.p+'|'+r.a]||r.s||'', v:r.v, col:PLAT_COL[r.p]||PAL[5], out:false}))
-    .sort((a,b)=>b.v-a.v);
-  const bank=(DATA.bank||[]).map(b=>({name:b.p+' · '+b.n, note:b.nota, v:b.v, col:PAL[5], out:true}));
-  const tot=items.reduce((s,x)=>s+x.v,0), all=items.concat(bank), mx=Math.max(...all.map(x=>x.v));
-  $('lTot').textContent=eur(tot);
-  const bar=$('lBar'); bar.replaceChildren();
-  items.forEach(x=>{ const d=document.createElement('div'); d.style.width=(x.v/tot*100)+'%'; d.style.background=x.col; d.title=x.name+': '+eur(x.v); bar.appendChild(d); });
-  const usdc=items.filter(x=>x.name.includes('USDC')).reduce((s,x)=>s+x.v,0);
-  const bt=bank.reduce((s,x)=>s+x.v,0);
-  $('lNote').textContent=fP0.format(tot/P.gross)+' dei tuoi attivi lordi. '+(usdc? 'Di questi, '+eur(usdc)+' in USDC vengono dal prestito Nexo e vanno restituiti entro il 25 dicembre. ':'')+(bt? 'Il conto '+bank.map(b=>b.name.split(' · ')[0]).join(', ')+' ('+eur(bt)+') è per le spese, quindi non lo conto nel patrimonio.':'');
-  const box=$('lRows'); box.replaceChildren();
-  all.forEach(x=>{
-    const r=document.createElement('div'); r.className='lrow'+(x.out?' out':'');
-    const nm=document.createElement('div'); nm.className='nm'; const b=document.createElement('b'); b.textContent=x.name; const sp=document.createElement('span'); sp.textContent=x.note; nm.append(b,sp);
-    const tr=document.createElement('div'); tr.className='tr'; const f=document.createElement('div'); f.style.width=(x.v/mx*100)+'%'; f.style.background=x.col; tr.appendChild(f);
-    const v=document.createElement('div'); v.className='v'; v.textContent=eur(x.v);
-    r.append(nm,tr,v); box.appendChild(r);
+
+// ---------- conti
+const ACCOUNTS = ['Trade Republic','Nexo','OKX','Crypto.com','BBVA'];
+const ACC_DESC = {'Trade Republic':'ETF, azioni e conto','Nexo':'Crypto, deposito e prestito','OKX':'Crypto e liquidità','Crypto.com':'Crypto','BBVA':'Conto corrente'};
+const ACC_COL = {'Trade Republic':PAL[0],'Nexo':PAL[1],'OKX':PAL[2],'Crypto.com':PAL[3],'BBVA':PAL[4]};
+const CLASS_COL = {'ETF':PAL[0],'Azioni':PAL[1],'Crypto':PAL[2],'Stablecoin':PAL[3],'Liquidità':PAL[4]};
+let ACC = 'Trade Republic';
+function renderConti(P){
+  const box=$('accCards'); box.replaceChildren();
+  ACCOUNTS.forEach(a=>{
+    const rows=P.rows.filter(r=>r.p===a && r.v>0.5);
+    const debt=P.rows.filter(r=>r.p===a && r.c==='Debito').reduce((s,r)=>s-r.v,0);
+    const tot=rows.reduce((s,r)=>s+r.v,0);
+    const c=el('div','acc'+(a===ACC?' on':'')); c.tabIndex=0; c.setAttribute('role','button');
+    const h=el('div','h'); h.append(el('div','ic',a.split(/[ .]/).map(w=>w[0]).join('').slice(0,2).toUpperCase()));
+    const t=el('div'); t.append(el('b',null,a), el('div','sub',ACC_DESC[a])); h.append(t);
+    const kv=el('div','kv',eur(tot)); kv.style.marginTop='12px';
+    const ks=el('div','ks', rows.length+(rows.length===1?' voce':' voci')+(debt? ' · debito '+eur(debt) : ''));
+    const sp=el('div','split'); const m=new Map(); rows.forEach(r=>m.set(r.c,(m.get(r.c)||0)+r.v));
+    CLASS_ORDER.filter(k=>m.has(k)).forEach(k=>{ const d=el('div'); d.style.width=(m.get(k)/tot*100)+'%'; d.style.background=CLASS_COL[k]; d.title=k+': '+eur(m.get(k)); sp.append(d); });
+    c.append(h,kv,ks,sp);
+    const go=()=>{ ACC=a; renderConti(positionsNow()); };
+    c.onclick=go; c.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } };
+    box.append(c);
+  });
+  const rows=P.rows.filter(r=>r.p===ACC && Math.abs(r.v)>0.5).sort((x,y)=>y.v-x.v);
+  const tot=rows.filter(r=>r.v>0).reduce((s,r)=>s+r.v,0);
+  $('adTitle').textContent=ACC; $('adSub').textContent='Tutto quello che c\'è dentro · '+eur(tot)+(ACC==='BBVA'?' · saldo indicato da te il 14 dicembre':'');
+  const tb=$('adTable').tBodies[0]; tb.replaceChildren();
+  rows.forEach(r=>{
+    const tr=el('tr'); const n=el('td',null,NAMES[r.a]||r.n);
+    if(r.s && r.s!=='Disponibile'){ n.append(el('span','tag'+(r.s.startsWith('Bloccato')||r.c==='Debito'?' lock':''),r.s)); }
+    tr.append(n, el('td',null,r.c), el('td','strong',eur(r.v)), el('td',null,fq(Math.abs(r.q))), el('td',null,fpx(r.px)),
+      el('td',r.pnl===null||r.c==='Liquidità'?'':cls(r.pnl), r.pnl===null||r.c==='Liquidità'?'':sgn(r.pnl)), el('td',null,r.v>0? fP0.format(r.v/tot):''));
+    tr.onclick=()=>{ if(!['EUR','DEBT_USD'].includes(r.a)) openAsset(r.a); }; tb.append(tr);
   });
 }
 
+// ---------- spese
+const CATS = DATA.categorie;
+let catOver = lsGet('pfcat', {});
+const catOf = s => catOver[s[4]] || s[3];
+let SPMONTH = null;
+function spByMonth(){ const m=new Map(); DATA.spese.forEach(s=>{ const k=s[0].slice(0,7); m.set(k,(m.get(k)||0)+s[2]); }); return m; }
+function monthsBack(n){ const out=[]; const d=new Date(); d.setDate(1); for(let i=n-1;i>=0;i--){ const x=new Date(d.getFullYear(), d.getMonth()-i, 1); out.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')); } return out; }
+function avgSpend(){ const m=spByMonth(); const ks=monthsBack(13).slice(0,12); return ks.reduce((s,k)=>s+(m.get(k)||0),0)/12; }
+let spChart, savChart, dashPie;
+function catRows(boxId, month, limit){
+  const m=new Map(); DATA.spese.filter(s=>!month||s[0].startsWith(month)).forEach(s=>{ const c=catOf(s); m.set(c,(m.get(c)||0)+s[2]); });
+  const arr=Array.from(m,([k,v])=>({k,v})).sort((a,b)=>b.v-a.v).slice(0,limit||99);
+  const mx=Math.max(1,...arr.map(x=>x.v)); const box=$(boxId); box.replaceChildren();
+  if(!arr.length){ box.append(el('div','empty','Nessuna spesa con la carta in questo mese.')); return; }
+  arr.forEach(x=>{ const r=el('div','r'); const nm=el('div','nm'); nm.append(el('b',null,x.k)); const b=el('div','bar'); const f=el('div'); f.style.width=(x.v/mx*100)+'%'; b.append(f); r.append(nm,b,el('div','v',eur(x.v))); box.append(r); });
+}
+function renderSpese(){
+  const m=spByMonth(), cur=todayKey(), ks=monthsBack(24);
+  if(!SPMONTH) SPMONTH=cur;
+  const now=new Date(), yr=String(now.getFullYear());
+  const avg=avgSpend();
+  $('sMonth').textContent=eur(m.get(cur)||0); $('sMonthS').textContent=monthLong(cur)+(avg? ' · media '+eur(avg):'');
+  $('sAvg').textContent=eur(avg);
+  const ytd=DATA.spese.filter(s=>s[0].startsWith(yr)).reduce((s,x)=>s+x[2],0);
+  $('sYear').textContent=eur(ytd); $('sYearS').textContent='Carta, '+yr;
+  const cfg={type:'bar',data:{labels:ks.map(monthLab),datasets:[{data:ks.map(k=>m.get(k)||0),backgroundColor:ks.map(k=>k===SPMONTH?cssv('--accent'):cssv('--accent-soft').replace(/[\d.]+\)$/,'.35)')),borderRadius:5,maxBarThickness:26}]},
+    options:{responsive:true,maintainAspectRatio:false,scales:{x:{grid:{display:false},ticks:{maxTicksLimit:8}},y:{grid:{color:gridColor},border:{display:false},ticks:{callback:v=>v+' €'}}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:it=>' '+eur(it.parsed.y)}}},
+      onClick:(e,els)=>{ if(els.length){ SPMONTH=ks[els[0].index]; renderSpese(); } }, onHover:(e,els)=>{ e.native.target.style.cursor=els.length?'pointer':'default'; }}};
+  if(spChart){ spChart.data=cfg.data; spChart.options=cfg.options; spChart.update(); } else spChart=new Chart($('spChart'),cfg);
+  $('sCatSub').textContent=monthLong(SPMONTH)+' · '+eur(m.get(SPMONTH)||0);
+  catRows('sCats', SPMONTH);
+  const sel=$('sMonthSel'); if(!sel.options.length){ ks.slice().reverse().forEach(k=>{ const o=el('option',null,monthLong(k)); o.value=k; sel.append(o); }); sel.onchange=()=>{ SPMONTH=sel.value; renderSpese(); }; }
+  sel.value=SPMONTH;
+  const tb=$('spTable').tBodies[0]; tb.replaceChildren();
+  const rows=DATA.spese.filter(s=>s[0].startsWith(SPMONTH)).slice().reverse();
+  if(!rows.length){ const tr=el('tr'); const td=el('td','empty','Nessun movimento in questo mese.'); td.colSpan=4; td.style.textAlign='left'; tr.append(td); tb.append(tr); }
+  rows.forEach(s=>{
+    const tr=el('tr'); tr.style.cursor='default';
+    const sl=el('select','sel'); sl.setAttribute('aria-label','Categoria');
+    CATS.forEach(c=>{ const o=el('option',null,c); o.value=c; sl.append(o); }); sl.value=catOf(s);
+    sl.onchange=()=>{ if(sl.value===s[3]) delete catOver[s[4]]; else catOver[s[4]]=sl.value; lsSet('pfcat',catOver); catRows('sCats',SPMONTH); renderDashSpese(); };
+    const tc=el('td'); tc.style.textAlign='left'; tc.append(sl);
+    tr.append(el('td',null,new Date(s[0]).toLocaleDateString('it-IT',{day:'numeric',month:'short'})), el('td',null,s[1]), el('td','strong',fE2.format(s[2])), tc);
+    tb.append(tr);
+  });
+}
+function renderDashSpese(){
+  const m=spByMonth(), cur=todayKey(), avg=avgSpend(), v=m.get(cur)||0;
+  $('dSp').textContent=eur(v);
+  $('dSpSub').textContent=monthLong(cur)+' · carta Trade Republic · media '+eur(avg);
+  catRows('dSpCats', cur, 4);
+}
+
+// ---------- entrate
+let RENDTOT={};
+function renderEntrate(){
+  const m=new Map(), byT=new Map(); DATA.rendite.forEach(([mese,tipo,v])=>{ m.set(mese,(m.get(mese)||0)+v); byT.set(tipo,(byT.get(tipo)||0)+v); });
+  const yr=String(new Date().getFullYear()), last12=monthsBack(12);
+  const all=Array.from(m.values()).reduce((s,v)=>s+v,0);
+  $('eYear').textContent=eur(Array.from(m).filter(([k])=>k.startsWith(yr)).reduce((s,[,v])=>s+v,0));
+  $('eAvg').textContent=eur(last12.reduce((s,k)=>s+(m.get(k)||0),0)/12); $('eAll').textContent=eur(all);
+  const box=$('eTypes'); box.replaceChildren(); const arr=Array.from(byT,([k,v])=>({k,v})).sort((a,b)=>b.v-a.v); const mx=Math.max(1,...arr.map(x=>x.v));
+  arr.forEach(x=>{ const r=el('div','r'); const nm=el('div','nm'); nm.append(el('b',null,x.k)); const b=el('div','bar'); const f=el('div'); f.style.width=(x.v/mx*100)+'%'; f.style.background=OK(); b.append(f); r.append(nm,b,el('div','v pos',eur(x.v))); box.append(r); });
+  const ks=Array.from(m.keys()).sort();
+  const cfg={type:'bar',data:{labels:ks.map(monthLab),datasets:[{data:ks.map(k=>m.get(k)),backgroundColor:OK(),borderRadius:5,maxBarThickness:22}]},
+    options:{responsive:true,maintainAspectRatio:false,scales:{x:{grid:{display:false},ticks:{maxTicksLimit:8}},y:{grid:{color:gridColor},border:{display:false},ticks:{callback:v=>v+' €'}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:it=>' '+fE2.format(it.parsed.y)}}}}};
+  if(rendChart){ rendChart.data=cfg.data; rendChart.options=cfg.options; rendChart.update(); } else rendChart=new Chart($('rendChart'),cfg);
+  const sv=new Map(); DATA.hist.versato.forEach(([d,v])=>{ if(d==='2026-12-14' && v===2650) return; const k=d.slice(0,7); sv.set(k,(sv.get(k)||0)+v); });
+  const sk=monthsBack(24);
+  $('eSav').textContent=sgn(last12.reduce((s,k)=>s+(sv.get(k)||0),0));
+  const c2={type:'bar',data:{labels:sk.map(monthLab),datasets:[{data:sk.map(k=>sv.get(k)||0),backgroundColor:sk.map(k=>(sv.get(k)||0)>=0?cssv('--accent'):BAD()),borderRadius:5,maxBarThickness:22}]},
+    options:{responsive:true,maintainAspectRatio:false,scales:{x:{grid:{display:false},ticks:{maxTicksLimit:8}},y:{grid:{color:gridColor},border:{display:false},ticks:{callback:v=>(v/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+'k €'}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:it=>' '+sgn(it.parsed.y)}}}}};
+  if(savChart){ savChart.data=c2.data; savChart.options=c2.options; savChart.update(); } else savChart=new Chart($('savChart'),c2);
+  const tb=$('closedTable').tBodies[0]; tb.replaceChildren();
+  DATA.closed.slice().sort((a,b)=>b.pnl-a.pnl).forEach(c=>{ const tr=el('tr'); tr.style.cursor='default'; [c.titolo, new Date(c.chiusura).toLocaleDateString('it-IT'), eur(c.investito), eur(c.incassato), sgn(c.pnl)].forEach((t,i)=>tr.append(el('td',i===4?cls(c.pnl):null,t))); tb.append(tr); });
+}
+
+// ---------- debiti
+function daysTo(t){ const n=new Date(); return Math.round((t-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/DAY); }
+const dueTxt = g => g>1 ? 'tra '+g+' giorni' : g===1 ? 'domani' : g===0 ? 'oggi' : 'scaduto da '+(-g)+' giorni';
+function nexoInfo(P){
+  const debt=P.debt, coll=P.rows.filter(r=>r.s==='Bloccato a garanzia').reduce((s,r)=>s+r.v,0);
+  const okx=P.rows.filter(r=>r.p==='OKX' && (r.a==='USDC'||r.a==='EUR')).reduce((s,r)=>s+r.v,0);
+  return {debt, coll, ltv: coll? debt/coll : null, okx, g: daysTo(NEXO_DUE)};
+}
+function renderDebiti(P){
+  const n=nexoInfo(P);
+  $('bTot').textContent=eur(n.debt); $('bNext').textContent=new Date(NEXO_DUE).toLocaleDateString('it-IT',{day:'numeric',month:'short'});
+  const box=$('debtCards'); box.replaceChildren();
+  DATA.debiti.forEach(d=>{
+    const c=el('div','card'); c.append(el('h2',null,d.nome), el('div','sub',d.tipo));
+    const rows=el('div','rows mt');
+    const add=(k,v,cl)=>{ const r=el('div','r'); r.style.gridTemplateColumns='minmax(0,1fr) auto'; r.append(el('div','nm',k), el('div','v '+(cl||''),v)); rows.append(r); };
+    if(d.id==='nexo'){
+      const kv=el('div','kv neg',eur(n.debt)); c.append(kv, el('div','ks', fq(d.importo)+' USD al cambio di oggi'));
+      add('Scadenza', new Date(NEXO_DUE).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})+' · '+dueTxt(n.g));
+      add('BTC a garanzia', eur(n.coll));
+      add('LTV (debito / garanzia)', n.ltv? fP0.format(n.ltv):'—', n.ltv>0.8?'neg':'');
+      add('Euro e USDC su OKX per restituirlo', eur(n.okx), n.okx>=n.debt?'pos':'');
+      c.append(rows);
+      const note=el('div','note mt'); note.append(el('b',null,'Da sapere. ')); note.append(document.createTextNode(n.okx>=n.debt ? 'Su OKX hai abbastanza euro e USDC per restituirlo. Quando lo chiudi ti tornano liberi i BTC a garanzia.' : 'Su OKX mancano '+eur(n.debt-n.okx)+' per restituirlo tutto. Quando lo chiudi ti tornano liberi i BTC a garanzia.'));
+      c.append(note);
+    } else {
+      const kv=el('div','kv',(d.rata? eur(d.rata):'—')+' al mese'); c.append(kv, el('div','ks','Rata mensile'));
+      add('Quanto manca da pagare', d.importo? eur(d.importo) : 'Non ancora inserito');
+      add('Ultima rata', d.scadenza? new Date(d.scadenza).toLocaleDateString('it-IT',{month:'long',year:'numeric'}) : 'Non ancora inserita');
+      c.append(rows);
+      const note=el('div','note mt'); note.append(document.createTextNode('Dimmi in chat il debito residuo e la data dell\'ultima rata: lo aggiungo al patrimonio e calcolo quanto manca.')); c.append(note);
+    }
+    box.append(c);
+  });
+  const due=$('dDue'); due.replaceChildren();
+  const r1=el('div','r'); r1.style.gridTemplateColumns='minmax(0,1fr) auto'; const a=el('div','nm'); a.append(el('b',null,'Prestito Nexo'), el('span',null,new Date(NEXO_DUE).toLocaleDateString('it-IT',{day:'numeric',month:'long'})+' · '+dueTxt(n.g))); r1.append(a, el('div','v neg',eur(n.debt))); due.append(r1);
+  const r2=el('div','r'); r2.style.gridTemplateColumns='minmax(0,1fr) auto'; const b=el('div','nm'); b.append(el('b',null,'Rata auto'), el('span',null,'Ogni mese')); r2.append(b, el('div','v','500 €')); due.append(r2);
+}
+
+// ---------- obiettivi
+let userGoals = lsGet('pfgoals', []);
+function goalList(P){
+  const n=nexoInfo(P);
+  const cash=P.rows.filter(r=>r.a==='EUR' && ['BBVA','Trade Republic','Nexo'].includes(r.p)).reduce((s,r)=>s+r.v,0);
+  const need=Math.round((avgSpend()+500)*6/100)*100;
+  const out=[];
+  DATA.obiettivi.forEach(g=>{
+    if(g.auto==='nexo') out.push({id:g.id, nome:g.nome, target:n.debt, have:Math.min(n.okx,n.debt), date:g.scadenza, how:'Conta euro e USDC che hai su OKX'});
+    if(g.auto==='emerg') out.push({id:g.id, nome:g.nome, target:need, have:Math.min(cash,need), how:'Suggerito: 6 mesi di spese con carta più rata auto. Conta gli euro su BBVA, Trade Republic e Nexo', sugg:true});
+  });
+  userGoals.forEach(g=>out.push(Object.assign({mine:true}, g)));
+  return out;
+}
+function goalCard(g, small){
+  const c=el('div', small? '' : 'goal'); if(small) c.style.marginBottom='14px';
+  const h=el('div','chead'); h.append(el(small?'b':'h2',null,g.nome));
+  if(g.mine && !small){ const b=el('button','btn','Elimina'); b.style.minHeight='34px'; b.style.padding='4px 10px'; b.onclick=()=>{ userGoals=userGoals.filter(x=>x.id!==g.id); lsSet('pfgoals',userGoals); renderGoals(positionsNow()); }; h.append(b); }
+  const pct=g.target>0? Math.min(1,g.have/g.target):0;
+  const pr=el('div','prog'); const f=el('div'); f.style.width=(pct*100)+'%'; pr.append(f);
+  const meta=el('div','meta'); meta.append(el('span',null,eur(g.have)+' di '+eur(g.target)), el('span',null,fP0.format(pct)+(g.date? ' · entro il '+new Date(g.date).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'}):'')));
+  c.append(h,pr,meta);
+  if(!small && g.how) c.append(el('div','small mt',g.how));
+  return c;
+}
+function renderGoals(P){
+  const gl=goalList(P);
+  const box=$('goalCards'); box.replaceChildren(); gl.forEach(g=>box.append(goalCard(g,false)));
+  const d=$('dGoals'); d.replaceChildren(); gl.slice(0,3).forEach(g=>d.append(goalCard(g,true)));
+}
+$('goalForm').onsubmit=e=>{ e.preventDefault();
+  const g={id:'u'+Date.now(), nome:$('gName').value.trim(), target:+$('gTarget').value, have:+$('gHave').value||0, date:$('gDate').value||null, how:'Aggiunto da te su questo dispositivo'};
+  if(!g.nome||!(g.target>0)) return; userGoals.push(g); lsSet('pfgoals',userGoals); e.target.reset(); renderGoals(positionsNow()); };
+
+// ---------- dashboard
+function renderDash(P){
+  const net=P.gross-P.debt, vers=versAt(Date.now()), pnl=net-vers;
+  $('dTot').textContent=eur(net); const dp=$('dPnl'); dp.textContent=sgn(pnl)+' ('+fP.format(pnl/vers)+')'; dp.className='pill '+cls(pnl);
+  $('sideTot').textContent=eur(net);
+  const liq=P.rows.filter(r=>(r.c==='Liquidità'||r.c==='Stablecoin') && r.v>0).reduce((s,r)=>s+r.v,0);
+  const usdc=P.rows.filter(r=>r.a==='USDC').reduce((s,r)=>s+r.v,0);
+  $('dLiq').textContent=eur(liq); $('dLiqS').textContent='Di cui '+eur(usdc)+' in USDC dal prestito';
+  const inv=P.rows.filter(r=>['ETF','Azioni','Crypto'].includes(r.c)).reduce((s,r)=>s+r.v,0);
+  const day=P.rows.filter(r=>['ETF','Azioni','Crypto'].includes(r.c) && dayChange[r.a]!==undefined).reduce((s,r)=>s+r.v*(dayChange[r.a]/100)/(1+dayChange[r.a]/100),0);
+  $('dInv').textContent=eur(inv); $('dInvS').textContent='Oggi '+sgn(day); $('dInvS').className='ks '+(day? cls(day):'');
+  $('iVal').textContent=eur(inv); setTxt('iDay', sgn(day), cls(day));
+  $('sideChg').textContent='Oggi '+sgn(day);
+  $('dDebt').textContent=eur(P.debt); $('dDebtS').textContent='Prestito Nexo · auto 500 € al mese';
+  // torta veloce per tipo
+  const m=new Map(); P.rows.filter(r=>r.v>0.5).forEach(r=>m.set(r.c,(m.get(r.c)||0)+r.v));
+  const g=CLASS_ORDER.filter(k=>m.has(k)).map(k=>({k,v:m.get(k)})); const tot=g.reduce((s,x)=>s+x.v,0);
+  $('dashPieN').textContent=eur(tot);
+  const list=$('dashPieList'); list.replaceChildren();
+  const open=k=>{ GROUP='c'; DRILL=k; document.querySelectorAll('#allocTabs button').forEach(x=>x.classList.toggle('on',x.dataset.g==='c')); location.hash='investimenti'; };
+  g.forEach(x=>{ const li=el('div','li'); const sw=el('span','sw'); sw.style.background=CLASS_COL[x.k]; li.append(sw, el('span',null,x.k), el('span',null,eur(x.v)), el('span','pc',fP0.format(x.v/tot))); li.onclick=()=>open(x.k); list.append(li); });
+  const cfg={type:'doughnut',data:{labels:g.map(x=>x.k),datasets:[{data:g.map(x=>x.v),backgroundColor:g.map(x=>CLASS_COL[x.k]),borderColor:cssv('--panel'),borderWidth:3,hoverOffset:8,borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:{display:false},tooltip:{callbacks:{label:it=>' '+it.label+': '+eur(it.parsed)+' ('+fP0.format(it.parsed/tot)+')'}}},
+      onClick:(e,els)=>{ if(els.length) open(g[els[0].index].k); }, onHover:(e,els)=>{ e.native.target.style.cursor=els.length?'pointer':'default'; }}};
+  if(dashPie){ dashPie.data=cfg.data; dashPie.options=cfg.options; dashPie.update(); } else dashPie=new Chart($('dashPie'),cfg);
+  // KPI investimenti
+  const open2=P.rows.filter(r=>r.pnl!==null && ['ETF','Azioni','Crypto'].includes(r.c));
+  const unr=open2.reduce((s,r)=>s+r.pnl,0), cost=open2.reduce((s,r)=>s+r.cost,0);
+  setTxt('kUnr', sgn(unr), cls(unr)); $('kUnrP').textContent=fP.format(unr/cost)+' su '+eur(cost)+' di costo';
+  const real=DATA.closed.reduce((s,c)=>s+c.pnl,0); setTxt('kReal', sgn(real), cls(real)); setTxt('realTot', sgn(real), cls(real));
+}
+
+// ---------- navigazione
+const IC={
+  dashboard:'<path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4v4h6V4zM4 20h6v-3H4z"/>',
+  conti:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>',
+  investimenti:'<path d="M4 16l5-5 4 3 7-8M15 6h5v5"/>',
+  entrate:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+  spese:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+  debiti:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  obiettivi:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/>',
+  impostazioni:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
+const PAGES=[['dashboard','Dashboard'],['conti','Conti'],['investimenti','Investimenti'],['entrate','Entrate'],['spese','Spese'],['debiti','Debiti'],['obiettivi','Obiettivi'],['impostazioni','Impostazioni']];
+['nav','mnav'].forEach(id=>{ const n=$(id); PAGES.forEach(([k,t])=>{ const a=el('a'); a.href='#'+k; a.dataset.p=k; a.innerHTML='<svg class="i" viewBox="0 0 24 24">'+IC[k]+'</svg>'; a.append(el('span',null,t)); n.append(a); }); });
+function route(){
+  let p=(location.hash||'').slice(1); if(!PAGES.some(x=>x[0]===p)) p='dashboard';
+  document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on', s.id==='p-'+p));
+  document.querySelectorAll('#nav a,#mnav a').forEach(a=>{ a.classList.toggle('on', a.dataset.p===p); if(a.dataset.p===p) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  $('pageTitle').textContent=PAGES.find(x=>x[0]===p)[1];
+  const m=document.querySelector('#mnav a.on'); if(m) m.scrollIntoView({block:'nearest',inline:'center'});
+  if(p==='investimenti') renderAlloc(positionsNow());
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+
 // ---------- tutto insieme
-function renderAll(){ const P=renderHero(); renderMain(); renderAlloc(P); renderMovers(P); renderLiq(P); renderTable(P); }
+function renderAll(){ const P=positionsNow(); renderDash(P); renderMain(); renderAlloc(P); renderMovers(P); renderTable(P); renderConti(P); renderDebiti(P); renderGoals(P); renderDashSpese(); }
+function renderStatic(){ renderEntrate(); renderSpese(); }
 document.querySelectorAll('#ranges button').forEach(b=>b.onclick=async()=>{
   document.querySelectorAll('#ranges button').forEach(x=>x.classList.toggle('on',x===b)); RANGE=b.dataset.r;
-  renderAll();
-  await loadRange(false); liveState();
+  renderAll(); await loadRange(false); liveState();
 });
 $('showVers').onchange=renderMain; $('showGross').onchange=renderMain;
 document.querySelectorAll('#allocTabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#allocTabs button').forEach(x=>x.classList.toggle('on',x===b)); GROUP=b.dataset.g; DRILL=null; renderAlloc(positionsNow()); });
 $('btnRefresh').onclick=()=>refresh(true);
-$('btnSettings').onclick=()=>{ $('avKey').value=keys.av; $('cgKey').value=keys.cg; $('mSettings').hidden=false; };
-$('saveKeys').onclick=()=>{ keys.av=$('avKey').value.trim(); keys.cg=$('cgKey').value.trim(); localStorage.setItem('pfkey:av',keys.av); localStorage.setItem('pfkey:cg',keys.cg); $('mSettings').hidden=true; refresh(true); };
-$('clearCache').onclick=()=>{ store.clear(); $('mSettings').hidden=true; refresh(true); };
-$('forget').onclick=()=>{ localStorage.removeItem('pfpass'); location.reload(); };
+$('avKey').value=keys.av; $('cgKey').value=keys.cg;
+$('saveKeys').onclick=()=>{ keys.av=$('avKey').value.trim(); keys.cg=$('cgKey').value.trim(); try{ localStorage.setItem('pfkey:av',keys.av); localStorage.setItem('pfkey:cg',keys.cg); }catch(e){} refresh(true); location.hash='dashboard'; };
+$('clearCache').onclick=()=>{ store.clear(); refresh(true); };
+$('forget').onclick=()=>{ try{ localStorage.removeItem('pfpass'); }catch(e){} location.reload(); };
+function setTheme(t){ document.documentElement.dataset.theme=t; try{ localStorage.setItem('pftheme',t); }catch(e){} document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t)); document.querySelector('meta[name=theme-color]').content=cssv('--bg'); chartTheme(); renderAll(); renderStatic(); }
+document.querySelectorAll('#themeSeg button').forEach(b=>{ b.classList.toggle('on', b.dataset.t===(document.documentElement.dataset.theme||'light')); b.onclick=()=>setTheme(b.dataset.t); });
 const rangeDone={};
 async function loadRange(force){
   const d=RANGES[RANGE].cg; if(!d || d==='365' || (rangeDone[d] && !force)) return;
@@ -728,11 +993,13 @@ async function refresh(force){
     liveState();
   } finally { busy=false; }
 }
-renderRendite();
+route();
+renderStatic();
 renderAll();
 refresh(false);
 setInterval(()=>{ if(!document.hidden) refresh(false); }, 5*60e3);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) refresh(false); });
+
 };
 </script>
 <script>
