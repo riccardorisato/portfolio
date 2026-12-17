@@ -154,6 +154,15 @@ details{color:var(--muted);font-size:13px;margin-top:18px}details li{margin:5px 
 @media (max-width:560px){.tv{height:290px}.tvv{font-size:19px}}
 
 /* ===== Minimale ===== */
+.wl td.nm b{font-weight:600}.wl td.nm span{display:block;font-size:12px;color:var(--muted)}
+.wl td.x{text-align:right;width:40px}.wl td.x button{background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer;padding:4px 8px;border-radius:8px}.wl td.x button:hover{color:var(--bad)}
+.wl th:not(:first-child),.wl td:not(:first-child){text-align:right}.wl td.x{text-align:right}
+.wlform{display:flex;gap:10px}.wlform input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;color:var(--fg)}
+.wlform .btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 16px;font-size:15px;font-weight:600;cursor:pointer;color:var(--fg)}
+#wlRes .r{grid-template-columns:minmax(0,1fr) auto;cursor:pointer}
+@media (max-width:560px){#wlTable th:nth-child(4),#wlTable td:nth-child(4){display:none}.wl td,.wl th{padding-left:6px;padding-right:6px}}
+a.lnk{color:var(--accent);font-size:14px;font-weight:600;text-decoration:none;align-self:center}
+
 :root{--panel:#ffffff;--bg:#ffffff;--line:#ececef;--panel2:#f6f7f9;--radius:14px}
 :root[data-theme=dark]{--panel:#141415;--bg:#141415;--line:#2a2a2d;--panel2:#1e1e20}
 main{padding:34px 48px 90px;max-width:1120px}
@@ -250,6 +259,10 @@ aside{border-right:0;padding-top:30px}
       <div class="card"><h2>Scadenze</h2><div class="sub">Prossimi pagamenti</div><div class="rows mt" id="dDue"></div></div>
       <div class="card"><h2>Obiettivi</h2><div class="sub">A che punto sei</div><div id="dGoals" class="mt"></div></div>
     </div>
+    <div class="card mt">
+      <div class="chead"><div><h2>Wishlist</h2><div class="sub">Prezzi di oggi in euro e in dollari</div></div><a class="lnk" href="#wishlist">Apri</a></div>
+      <div class="tw"><table class="wl" id="dWishT"><thead><tr><th>Asset</th><th>Prezzo €</th><th>Prezzo $</th><th>24 ore</th></tr></thead><tbody></tbody></table></div>
+    </div>
   </section>
 
   <!-- CONTI -->
@@ -330,6 +343,20 @@ aside{border-right:0;padding-top:30px}
       <div class="card kpi"><div class="lbl">Prossima scadenza</div><div class="kv" id="bNext">—</div><div class="ks">Restituzione prestito Nexo</div></div>
     </div>
     <div class="grid g2 mt" id="debtCards"></div>
+  </section>
+
+
+  <!-- WISHLIST -->
+  <section class="page" id="p-wishlist">
+    <div class="card">
+      <div class="chead"><div><h2>Wishlist</h2><div class="sub" id="wlSub">Gli asset che tieni d'occhio, con il prezzo in euro e in dollari.</div></div></div>
+      <div class="tw"><table class="wl" id="wlTable"><thead><tr><th>Asset</th><th>Prezzo €</th><th>Prezzo $</th><th>24 ore</th><th></th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card mt">
+      <h2>Aggiungi un asset</h2><div class="sub">Scrivi il nome o il simbolo. Per le crypto trovo tutto da solo. Per azioni ed ETF serve la chiave Alpha Vantage nelle Impostazioni.</div>
+      <form class="wlform mt" id="wlForm"><input id="wlQ" placeholder="Es. Cardano, AAPL, VWCE" autocomplete="off" aria-label="Cerca asset"><button class="btn" type="submit">Cerca</button></form>
+      <div class="rows mt" id="wlRes"></div>
+    </div>
   </section>
 
   <!-- OBIETTIVI -->
@@ -1072,17 +1099,76 @@ function renderDash(P){
   const real=DATA.closed.reduce((s,c)=>s+c.pnl,0); setTxt('kReal', sgn(real), cls(real)); setTxt('realTot', sgn(real), cls(real));
 }
 
+
+// ---------- wishlist
+const WL_DEF=[{k:'cg',id:'bitcoin',n:'Bitcoin',s:'BTC'},{k:'cg',id:'ethereum',n:'Ethereum',s:'ETH'},{k:'cg',id:'solana',n:'Solana',s:'SOL'},{k:'own',a:'EUNL',n:'MSCI World',s:'EUNL'}];
+function wlGet(){ try{ const v=JSON.parse(localStorage.getItem('pfwish')); if(Array.isArray(v)) return v; }catch(e){} return WL_DEF.map(x=>Object.assign({},x)); }
+function wlSet(v){ try{ localStorage.setItem('pfwish',JSON.stringify(v)); }catch(e){} }
+const wlKey=w=>w.k+':'+(w.id||w.a||w.s);
+const WLP={};
+const EUR_SUF=['.DE','.DEX','.FRK','.PAR','.AMS','.MIL','.BRU','.LIS','.MAD'];
+function fm(v,c){ if(v==null||!isFinite(v)) return '—'; return new Intl.NumberFormat('it-IT',{style:'currency',currency:c,currencyDisplay:'narrowSymbol',minimumFractionDigits:v>=1000?0:(v>=1?2:0),maximumFractionDigits:v>=1000?0:(v>=1?2:6)}).format(v); }
+async function loadWish(force){
+  const list=wlGet(), now=Date.now();
+  // crypto
+  const ids=list.filter(w=>w.k==='cg').map(w=>w.id);
+  if(ids.length){
+    const ck='wl_cg_'+ids.slice().sort().join(',');
+    let o=force?null:store.get(ck,60e3);
+    if(!o){ try{ o=await getJSON(cgUrl('/simple/price?ids='+encodeURIComponent(ids.join(','))+'&vs_currencies=usd,eur&include_24hr_change=true')); store.set(ck,o); }catch(e){ o=store.last(ck); } }
+    if(o) list.filter(w=>w.k==='cg').forEach(w=>{ const c=o[w.id]; if(c) WLP[wlKey(w)]={eur:c.eur,usd:c.usd,d:c.eur_24h_change!=null? c.eur_24h_change/100 : null}; });
+  }
+  // asset che hai già
+  const P=positionsNow();
+  list.filter(w=>w.k==='own').forEach(w=>{ const r=P.rows.find(x=>x.a===w.a); if(r&&r.px>0) WLP[wlKey(w)]={eur:r.px,usd:r.px/usd2eur(now),d:null}; });
+  // fallback offline per le crypto che possiedo già
+  list.filter(w=>w.k==='cg'&&!WLP[wlKey(w)]).forEach(w=>{ try{ const px=priceAt(w.s,now); if(px>0) WLP[wlKey(w)]={eur:px,usd:px/usd2eur(now),d:null,old:true}; }catch(e){} });
+  // azioni/ETF via Alpha Vantage (solo se serve e c'è la chiave)
+  if(keys.av){
+    for(const w of list.filter(x=>x.k==='av')){
+      const ck='wl_av_'+w.s; let q=force?null:store.get(ck,30*60e3);
+      if(!q){ try{ const j=await getJSON(avUrl('function=GLOBAL_QUOTE&symbol='+encodeURIComponent(w.s))); const g=j['Global Quote']; if(g&&g['05. price']) { q={p:+g['05. price'],d:parseFloat(g['10. change percent'])/100}; store.set(ck,q); } }catch(e){} if(!q) q=store.last(ck); }
+      if(q){ const inEur=(w.c||'USD')==='EUR'; const fx=usd2eur(now); WLP[wlKey(w)]={eur:inEur?q.p:q.p*fx,usd:inEur?q.p/fx:q.p,d:isFinite(q.d)?q.d:null}; }
+    }
+  }
+  renderWish();
+}
+function wlRows(tb,withX){
+  tb.replaceChildren(); const list=wlGet();
+  if(!list.length){ const tr=el('tr'); const td=el('td','small','La wishlist è vuota. Aggiungi un asset qui sotto.'); td.colSpan=withX?5:4; td.style.textAlign='left'; tr.append(td); tb.append(tr); return; }
+  list.forEach((w,i)=>{
+    const p=WLP[wlKey(w)]; const tr=el('tr'); const nm=el('td','nm'); nm.append(el('b',null,w.n), el('span',null,w.s+(w.k==='av'?' · azione/ETF':w.k==='cg'?' · crypto':' · lo possiedi già')));
+    tr.append(nm, el('td',null,p?fm(p.eur,'EUR'):'—'), el('td',null,p?fm(p.usd,'USD'):'—'), el('td',p&&p.d!=null?cls(p.d):null,p&&p.d!=null?fP.format(p.d):'—'));
+    if(withX){ const x=el('td','x'); const b=el('button',null,'×'); b.title='Togli dalla wishlist'; b.setAttribute('aria-label','Togli '+w.n); b.onclick=()=>{ const l=wlGet(); l.splice(i,1); wlSet(l); renderWish(); }; x.append(b); tr.append(x); }
+    tb.append(tr);
+  });
+}
+function renderWish(){ wlRows($('dWishT').tBodies[0],false); wlRows($('wlTable').tBodies[0],true);
+  const old=wlGet().some(w=>{ const p=WLP[wlKey(w)]; return !p||p.old; }); $('wlSub').textContent= old? "Alcuni prezzi non sono ancora arrivati: premi «Aggiorna prezzi». Gli asset che non possiedi hanno bisogno di internet." : "Gli asset che tieni d'occhio, con il prezzo in euro e in dollari.";
+}
+function wlAdd(item){ const l=wlGet(); if(l.some(w=>wlKey(w)===wlKey(item))) return; l.push(item); wlSet(l); $('wlRes').replaceChildren(); $('wlQ').value=''; renderWish(); loadWish(false); }
+$('wlForm').onsubmit=async e=>{
+  e.preventDefault(); const q=$('wlQ').value.trim(); if(!q) return; const box=$('wlRes'); box.replaceChildren(el('div','small','Cerco…'));
+  const out=[];
+  try{ const j=await getJSON(cgUrl('/search?query='+encodeURIComponent(q))); (j.coins||[]).slice(0,5).forEach(c=>out.push({lbl:c.name,sub:c.symbol.toUpperCase()+' · crypto',it:{k:'cg',id:c.id,n:c.name,s:c.symbol.toUpperCase()}})); }catch(err){}
+  if(keys.av){ try{ const j=await getJSON(avUrl('function=SYMBOL_SEARCH&keywords='+encodeURIComponent(q))); (j.bestMatches||[]).slice(0,5).forEach(m=>{ const s=m['1. symbol'], c=m['8. currency']||'USD'; out.push({lbl:m['2. name'],sub:s+' · azione/ETF · '+m['4. region']+' · '+c,it:{k:'av',s,n:m['2. name'],c}}); }); }catch(err){} }
+  box.replaceChildren();
+  if(!out.length){ box.append(el('div','small','Non trovo niente'+(keys.av?'.':' tra le crypto. Per azioni ed ETF aggiungi la chiave Alpha Vantage nelle Impostazioni.')+' Controlla anche la connessione.')); return; }
+  out.forEach(o=>{ const r=el('div','r'); const nm=el('div','nm'); nm.append(el('b',null,o.lbl), el('span',null,o.sub)); const b=el('div','v','+ Aggiungi'); b.style.color='var(--accent)'; r.append(nm,b); r.onclick=()=>wlAdd(o.it); box.append(r); });
+};
+
 // ---------- navigazione
 const IC={
   dashboard:'<path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4v4h6V4zM4 20h6v-3H4z"/>',
   conti:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>',
   investimenti:'<path d="M4 16l5-5 4 3 7-8M15 6h5v5"/>',
+  wishlist:'<path d="M12 4l2.5 5 5.5.8-4 3.9.9 5.5L12 16.6 7.1 19.2l.9-5.5-4-3.9 5.5-.8z"/>',
   entrate:'<path d="M12 19V5M6 11l6-6 6 6"/>',
   spese:'<path d="M12 5v14M6 13l6 6 6-6"/>',
   debiti:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
   obiettivi:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/>',
   impostazioni:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
-const PAGES=[['dashboard','Dashboard'],['conti','Conti'],['investimenti','Investimenti'],['entrate','Entrate'],['spese','Spese'],['debiti','Debiti'],['obiettivi','Obiettivi'],['impostazioni','Impostazioni']];
+const PAGES=[['dashboard','Dashboard'],['conti','Conti'],['investimenti','Investimenti'],['wishlist','Wishlist'],['entrate','Entrate'],['spese','Spese'],['debiti','Debiti'],['obiettivi','Obiettivi'],['impostazioni','Impostazioni']];
 const MAIN4=['dashboard','conti','investimenti','spese'];
 PAGES.forEach(([k,t])=>{ const a=el('a'); a.href='#'+k; a.dataset.p=k; a.innerHTML='<svg class="i" viewBox="0 0 24 24">'+IC[k]+'</svg>'; a.append(el('span',null,t)); $('nav').append(a); });
 MAIN4.forEach(k=>{ const t=PAGES.find(x=>x[0]===k)[1]; const a=el('a'); a.href='#'+k; a.dataset.p=k; a.innerHTML='<svg class="i" viewBox="0 0 24 24">'+IC[k]+'</svg>'; a.append(el('span',null,k==='dashboard'?'Home':t)); $('mnav').append(a); });
@@ -1100,7 +1186,7 @@ function route(){
 window.addEventListener('hashchange', route);
 
 // ---------- tutto insieme
-function renderAll(){ const P=positionsNow(); renderDash(P); renderMain(); renderAlloc(P); renderInvAgg(P); renderTable(P); renderConti(P); renderDebiti(P); renderGoals(P); renderDashSpese(); }
+function renderAll(){ const P=positionsNow(); renderDash(P); renderMain(); renderAlloc(P); renderInvAgg(P); renderTable(P); renderConti(P); renderDebiti(P); renderGoals(P); renderDashSpese(); renderWish(); }
 function renderStatic(){ renderEntrate(); renderSpese(); }
 document.querySelectorAll('#ranges button').forEach(b=>b.onclick=async()=>{
   document.querySelectorAll('#ranges button').forEach(x=>x.classList.toggle('on',x===b)); RANGE=b.dataset.r;
@@ -1129,6 +1215,7 @@ async function refresh(force){
     await loadFx(); await loadCgNow(force);
     rebuildAll(); renderAll(); liveState();
     await loadAv(force); rebuildAll(); renderAll(); liveState();
+    loadWish(force);
     await loadCgChart('365', false); renderAll();
     if(force) Object.keys(rangeDone).forEach(k=>delete rangeDone[k]);
     await loadRange(force);
