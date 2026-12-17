@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Finance OS</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
@@ -123,16 +123,16 @@ select.sel{font-size:13px;padding:5px 8px;max-width:190px}
 .modal[hidden]{display:none}
 .modal .box{background:var(--bg);border-radius:18px;width:min(760px,100%);max-height:90vh;overflow:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.18)}
 .modal .x{float:right}
-.mnav{display:none;scrollbar-width:none}.mnav::-webkit-scrollbar{display:none}
+.mnav{display:none}.mnav::-webkit-scrollbar{display:none}
 details{color:var(--muted);font-size:13px;margin-top:18px}details li{margin:5px 0}
 @media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g21,.g12{grid-template-columns:1fr}}
 @media (max-width:900px){
   .app{grid-template-columns:1fr}
   aside{display:none}
-  .mnav{display:flex;position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;gap:4px;padding:8px 10px;scroll-snap-type:x proximity}
-  .mnav a{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--fg);font-size:14px;font-weight:500;min-height:40px}
-  .mnav a svg{stroke:var(--accent)}
-  .mnav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
+  .mnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:11px;font-weight:500;min-height:48px;cursor:pointer}
+  .mnav a svg{stroke:currentColor}
+  .mnav a.on{color:var(--accent);font-weight:600}
   main{padding:16px 14px 60px}
   .g3,.g2{grid-template-columns:1fr}
   .form{grid-template-columns:1fr 1fr}
@@ -152,6 +152,41 @@ details{color:var(--muted);font-size:13px;margin-top:18px}details li{margin:5px 
 .tvv{font-family:"Inter Tight";font-size:22px;font-weight:700}.tvd{font-size:12px;color:var(--muted)}
 .tvv small{font-size:13px;font-weight:600;margin-left:8px}
 @media (max-width:560px){.tv{height:290px}.tvv{font-size:19px}}
+
+/* ===== Minimale ===== */
+:root{--panel:#ffffff;--bg:#ffffff;--line:#ececef;--panel2:#f6f7f9;--radius:14px}
+:root[data-theme=dark]{--panel:#141415;--bg:#141415;--line:#2a2a2d;--panel2:#1e1e20}
+main{padding:34px 48px 90px;max-width:1120px}
+.top h1{font-size:22px;font-weight:650;letter-spacing:-.01em}
+.st span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.top{margin-bottom:26px}
+.card{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:26px 0 8px}
+.page>.grid>.card:first-child,.page>.card:first-child{border-top:0}
+.card h2{font-size:18px}
+.hero{padding:0 0 6px;background:none;color:var(--fg)}
+.hero .lbl{font-size:14px}.hero .kv{font-size:64px;font-weight:700;letter-spacing:-.03em;margin:2px 0 8px;line-height:1.05}
+.hsub{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px;flex-wrap:wrap}
+.hero .pill{background:var(--bad-soft)}.hero .pill.pos{color:var(--ok);background:var(--ok-soft)}.hero .pill.neg{color:var(--bad);background:var(--bad-soft)}
+.top>div:first-child{flex:1 1 0}.top .btn{white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:28px 0 30px}
+.st1 .kv{font-size:28px;margin-top:4px}
+.kpi{border-top:0!important;padding:0!important}
+.grid.g4>.card.kpi{border:0;padding:0}
+.acc,.goal{background:var(--panel2)}
+.mt{margin-top:0}
+.grid.mt{margin-top:8px}
+.btn{background:transparent}
+.seg{background:var(--panel2);border:0}
+.seg button.on{background:var(--fg);color:var(--bg)}
+.tag{background:transparent}
+.li:hover,.mv:hover,tbody tr:hover td{background:var(--panel2)}
+.note,.modal .box{background:var(--panel2)}
+.side-foot{display:none}
+aside{border-right:0;padding-top:30px}
+.nav a{border-radius:8px;color:var(--muted)}.nav a.on{background:none;color:var(--fg);font-weight:600;box-shadow:inset 3px 0 0 var(--accent);border-radius:0 8px 8px 0}
+.nav a:hover{background:var(--panel2)}
+@media (max-width:900px){main{padding:18px 18px 110px}.hero .kv{font-size:46px}.stats{gap:14px}.st1 .kv{font-size:21px}}
+@media (max-width:560px){.stats{grid-template-columns:1fr 1fr 1fr}.st1 .kv{font-size:18px}.st1 .ks{display:none}.hero .kv{font-size:40px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -174,11 +209,15 @@ details{color:var(--muted);font-size:13px;margin-top:18px}details li{margin:5px 
 
   <!-- DASHBOARD -->
   <section class="page" id="p-dashboard">
-    <div class="grid g4">
-      <div class="card kpi hero"><div class="lbl"><svg class="i" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v9h14v-9"/></svg>Patrimonio totale</div><div class="kv" id="dTot">—</div><div class="ks"><span class="pill" id="dPnl">—</span> rispetto ai soldi messi</div></div>
-      <div class="card kpi"><div class="lbl"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Liquidità</div><div class="kv" id="dLiq">—</div><div class="ks" id="dLiqS">—</div></div>
-      <div class="card kpi"><div class="lbl"><svg class="i" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Investito</div><div class="kv" id="dInv">—</div><div class="ks" id="dInvS">—</div></div>
-      <div class="card kpi"><div class="lbl"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M17 7.5C17 5.6 14.8 4.5 12 4.5S7 5.6 7 7.5s2.2 3 5 3.5 5 1.6 5 3.5-2.2 3-5 3-5-1.1-5-3"/></svg>Debiti</div><div class="kv neg" id="dDebt">—</div><div class="ks" id="dDebtS">—</div></div>
+    <div class="hero">
+      <div class="lbl">Patrimonio totale</div>
+      <div class="kv" id="dTot">—</div>
+      <div class="hsub"><span class="pill" id="dPnl">—</span><span>rispetto ai soldi messi</span></div>
+    </div>
+    <div class="stats">
+      <div class="st1"><div class="lbl">Liquidità</div><div class="kv" id="dLiq">—</div><div class="ks" id="dLiqS">—</div></div>
+      <div class="st1"><div class="lbl">Investito</div><div class="kv" id="dInv">—</div><div class="ks" id="dInvS">—</div></div>
+      <div class="st1"><div class="lbl">Debiti</div><div class="kv neg" id="dDebt">—</div><div class="ks" id="dDebtS">—</div></div>
     </div>
     <div class="grid g21 mt">
       <div class="card">
@@ -261,7 +300,7 @@ details{color:var(--muted);font-size:13px;margin-top:18px}details li{margin:5px 
       <div class="card kpi"><div class="lbl">Questo mese</div><div class="kv" id="sMonth">—</div><div class="ks" id="sMonthS">—</div></div>
       <div class="card kpi"><div class="lbl">Media al mese</div><div class="kv" id="sAvg">—</div><div class="ks">Ultimi 12 mesi</div></div>
       <div class="card kpi"><div class="lbl">Quest'anno</div><div class="kv" id="sYear">—</div><div class="ks" id="sYearS">—</div></div>
-      <div class="card kpi"><div class="lbl">Rata auto</div><div class="kv">500 €</div><div class="ks">Ogni mese, non nella carta</div></div>
+      <div class="card kpi"><div class="lbl">Rata auto</div><div class="kv" id="sRata">—</div><div class="ks">Ogni mese, non nella carta</div></div>
     </div>
     <div class="grid g21 mt">
       <div class="card"><h2>Spese di ogni mese</h2><div class="sub">Carta Trade Republic. Tocca una barra per vedere quel mese.</div><div class="chartbox" style="height:280px;margin-top:10px"><canvas id="spChart"></canvas></div></div>
@@ -277,8 +316,8 @@ details{color:var(--muted);font-size:13px;margin-top:18px}details li{margin:5px 
   <!-- DEBITI -->
   <section class="page" id="p-debiti">
     <div class="grid g3">
-      <div class="card kpi"><div class="lbl">Debiti noti</div><div class="kv neg" id="bTot">—</div><div class="ks">Prestito Nexo. Il residuo dell'auto non è ancora inserito.</div></div>
-      <div class="card kpi"><div class="lbl">Rate al mese</div><div class="kv" id="bRate">500 €</div><div class="ks">Prestito auto</div></div>
+      <div class="card kpi"><div class="lbl">Debiti noti</div><div class="kv neg" id="bTot">—</div><div class="ks">Prestito Nexo più capitale residuo dell'auto</div></div>
+      <div class="card kpi"><div class="lbl">Rate al mese</div><div class="kv" id="bRate">—</div><div class="ks">Prestito auto, fino ad agosto 2030</div></div>
       <div class="card kpi"><div class="lbl">Prossima scadenza</div><div class="kv" id="bNext">—</div><div class="ks">Restituzione prestito Nexo</div></div>
     </div>
     <div class="grid g2 mt" id="debtCards"></div>
@@ -318,7 +357,7 @@ details{color:var(--muted);font-size:13px;margin-top:18px}details li{margin:5px 
       </div>
     </div>
     <details><summary>Come sono calcolati i numeri</summary><ul>
-      <li>Patrimonio totale = tutto quello che hai su Trade Republic, Nexo, OKX, Crypto.com e BBVA, meno il prestito Nexo. Il prestito auto non è sottratto finché non mi dici il residuo.</li>
+      <li>Patrimonio totale = tutto quello che hai su Trade Republic, Nexo, OKX, Crypto.com e BBVA, meno il prestito Nexo. Il prestito auto (capitale residuo dal piano di ammortamento) è mostrato nei Debiti ma non è sottratto dal patrimonio, e l'auto non è contata come bene.</li>
       <li>Soldi messi = bonifici e acquisti in euro, BTC ed ETH arrivati da fuori, meno prelievi e spese con la carta. BBVA è contato dal 14 dicembre 2026, con il saldo di 2.650 €.</li>
       <li>Prezzi: crypto live da CoinGecko, ETF e azioni live da Alpha Vantage con la tua chiave, cambio euro/dollaro della BCE.</li>
       <li>Le categorie delle spese sono proposte in base al tipo di negozio e si possono cambiare.</li>
@@ -329,6 +368,7 @@ details{color:var(--muted);font-size:13px;margin-top:18px}details li{margin:5px 
 </div>
 </div>
 
+<div class="modal" id="mMore" hidden style="align-items:flex-end;padding:0"><div class="box" style="border-radius:20px 20px 0 0;width:100%;max-width:520px;padding:12px 14px calc(18px + env(safe-area-inset-bottom))"><div id="moreList"></div></div></div>
 <div class="modal" id="mAsset" hidden><div class="box">
   <button class="btn x" data-close aria-label="Chiudi">✕</button>
   <h2 id="maTitle" style="margin:0">—</h2><div class="sub" id="maSub">—</div>
@@ -552,7 +592,7 @@ async function loadAv(force){
 
 // ---------- UI: stato
 let RANGE='ALL', GROUP='c', DRILL=null, SORT={k:'v',dir:-1};
-function setStatus(msg){ $('status').textContent=msg; }
+function setStatus(msg){ const e=$('status'); e.textContent=msg; e.title=msg; }
 const ERRTXT={limite:'limite giornaliero di Alpha Vantage raggiunto, uso gli ultimi prezzi',http429:'troppe richieste, riprovo tra poco',rete:'nessuna connessione, ultimi prezzi salvati'};
 function liveState(){
   const dot=$('liveDot'); dot.className='dot';
@@ -818,7 +858,7 @@ function renderSpese(){
   const now=new Date(), yr=String(now.getFullYear());
   const avg=avgSpend();
   $('sMonth').textContent=eur(m.get(cur)||0); $('sMonthS').textContent=monthLong(cur)+(avg? ' · media '+eur(avg):'');
-  $('sAvg').textContent=eur(avg);
+  $('sAvg').textContent=eur(avg); { const ck=carInfo(); $('sRata').textContent=ck? eur(ck.rata):'—'; }
   const ytd=DATA.spese.filter(s=>s[0].startsWith(yr)).reduce((s,x)=>s+x[2],0);
   $('sYear').textContent=eur(ytd); $('sYearS').textContent='Carta, '+yr;
   const cfg={type:'bar',data:{labels:ks.map(monthLab),datasets:[{data:ks.map(k=>m.get(k)||0),backgroundColor:ks.map(k=>k===SPMONTH?cssv('--accent'):cssv('--accent-soft').replace(/[\d.]+\)$/,'.35)')),borderRadius:5,maxBarThickness:26}]},
@@ -875,6 +915,14 @@ function renderEntrate(){
 }
 
 // ---------- debiti
+function carInfo(){
+  const pi=DATA.auto_piano||[]; if(!pi.length) return null;
+  const now=new Date(), today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  const paid=pi.filter(r=>r[0]<=today), left=pi.filter(r=>r[0]>today);
+  const residuo = paid.length? paid[paid.length-1][4] : pi[0][4]+pi[0][2];
+  const dovuto = left.reduce((s,r)=>s+r[1],0);
+  return {rata:pi[0][1], paid:paid.length, tot:pi.length, residuo, dovuto, interessi:dovuto-residuo, next:left[0]||null, last:pi[pi.length-1][0], start:pi[0][0], capitale0:pi[0][4]+pi[0][2], pi};
+}
 function daysTo(t){ const n=new Date(); return Math.round((t-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/DAY); }
 const dueTxt = g => g>1 ? 'tra '+g+' giorni' : g===1 ? 'domani' : g===0 ? 'oggi' : 'scaduto da '+(-g)+' giorni';
 function nexoInfo(P){
@@ -884,7 +932,7 @@ function nexoInfo(P){
 }
 function renderDebiti(P){
   const n=nexoInfo(P);
-  $('bTot').textContent=eur(n.debt); $('bNext').textContent=new Date(NEXO_DUE).toLocaleDateString('it-IT',{day:'numeric',month:'short'});
+  const ck=carInfo(); $('bTot').textContent=eur(n.debt+(ck? ck.residuo:0)); $('bRate').textContent=ck? eur(ck.rata):'—'; $('bNext').textContent=new Date(NEXO_DUE).toLocaleDateString('it-IT',{day:'numeric',month:'short'});
   const box=$('debtCards'); box.replaceChildren();
   DATA.debiti.forEach(d=>{
     const c=el('div','card'); c.append(el('h2',null,d.nome), el('div','sub',d.tipo));
@@ -900,17 +948,22 @@ function renderDebiti(P){
       const note=el('div','note mt'); note.append(el('b',null,'Da sapere. ')); note.append(document.createTextNode(n.okx>=n.debt ? 'Su OKX hai abbastanza euro e USDC per restituirlo. Quando lo chiudi ti tornano liberi i BTC a garanzia.' : 'Su OKX mancano '+eur(n.debt-n.okx)+' per restituirlo tutto. Quando lo chiudi ti tornano liberi i BTC a garanzia.'));
       c.append(note);
     } else {
-      const kv=el('div','kv',(d.rata? eur(d.rata):'—')+' al mese'); c.append(kv, el('div','ks','Rata mensile'));
-      add('Quanto manca da pagare', d.importo? eur(d.importo) : 'Non ancora inserito');
-      add('Ultima rata', d.scadenza? new Date(d.scadenza).toLocaleDateString('it-IT',{month:'long',year:'numeric'}) : 'Non ancora inserita');
+      const k=carInfo();
+      c.append(el('div','kv neg',eur(k.residuo)), el('div','ks','Capitale ancora da restituire'));
+      add('Rata al mese', eur(k.rata)+' · il 15 di ogni mese');
+      add('Rate pagate', k.paid+' su '+k.tot);
+      add('Prossima rata', k.next? new Date(k.next[0]).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}) : 'Finito');
+      add('Ultima rata', new Date(k.last).toLocaleDateString('it-IT',{month:'long',year:'numeric'}));
+      add('Totale ancora da pagare', eur(k.dovuto)+' (di cui interessi '+eur(k.interessi)+')');
       c.append(rows);
-      const note=el('div','note mt'); note.append(document.createTextNode('Dimmi in chat il debito residuo e la data dell\'ultima rata: lo aggiungo al patrimonio e calcolo quanto manca.')); c.append(note);
+      const pr=el('div','prog'); const f=el('div'); f.style.width=((1-k.residuo/k.capitale0)*100)+'%'; pr.append(f); c.append(pr);
+      c.append(el('div','small',fP0.format(1-k.residuo/k.capitale0)+' del capitale già restituito'));
     }
     box.append(c);
   });
   const due=$('dDue'); due.replaceChildren();
   const r1=el('div','r'); r1.style.gridTemplateColumns='minmax(0,1fr) auto'; const a=el('div','nm'); a.append(el('b',null,'Prestito Nexo'), el('span',null,new Date(NEXO_DUE).toLocaleDateString('it-IT',{day:'numeric',month:'long'})+' · '+dueTxt(n.g))); r1.append(a, el('div','v neg',eur(n.debt))); due.append(r1);
-  const r2=el('div','r'); r2.style.gridTemplateColumns='minmax(0,1fr) auto'; const b=el('div','nm'); b.append(el('b',null,'Rata auto'), el('span',null,'Ogni mese')); r2.append(b, el('div','v','500 €')); due.append(r2);
+  const r2=el('div','r'); r2.style.gridTemplateColumns='minmax(0,1fr) auto'; const b=el('div','nm'); b.append(el('b',null,'Rata auto'), el('span',null,'Il 15 di ogni mese')); r2.append(b, el('div','v',eur(carInfo().rata))); due.append(r2);
 }
 
 // ---------- obiettivi
@@ -918,7 +971,7 @@ let userGoals = lsGet('pfgoals', []);
 function goalList(P){
   const n=nexoInfo(P);
   const cash=P.rows.filter(r=>r.a==='EUR' && ['BBVA','Trade Republic','Nexo'].includes(r.p)).reduce((s,r)=>s+r.v,0);
-  const need=Math.round((avgSpend()+500)*6/100)*100;
+  const need=Math.round((avgSpend()+carInfo().rata)*6/100)*100;
   const out=[];
   DATA.obiettivi.forEach(g=>{
     if(g.auto==='nexo') out.push({id:g.id, nome:g.nome, target:n.debt, have:Math.min(n.okx,n.debt), date:g.scadenza, how:'Conta euro e USDC che hai su OKX'});
@@ -961,7 +1014,7 @@ function renderDash(P){
   $('dInv').textContent=eur(inv); $('dInvS').textContent='Oggi '+sgn(day); $('dInvS').className='ks '+(day? cls(day):'');
   $('iVal').textContent=eur(inv); setTxt('iDay', sgn(day), cls(day));
   $('sideChg').textContent='Oggi '+sgn(day);
-  $('dDebt').textContent=eur(P.debt); $('dDebtS').textContent='Prestito Nexo · auto 500 € al mese';
+  { const ck=carInfo(); $('dDebt').textContent=eur(P.debt+(ck? ck.residuo:0)); $('dDebtS').textContent='Nexo '+eur(P.debt)+(ck? ' · auto '+eur(ck.residuo)+' (non sottratta dal patrimonio)':''); }
   // torta veloce per tipo
   const m=new Map(); P.rows.filter(r=>r.v>0.5).forEach(r=>m.set(r.c,(m.get(r.c)||0)+r.v));
   const g=CLASS_ORDER.filter(k=>m.has(k)).map(k=>({k,v:m.get(k)})); const tot=g.reduce((s,x)=>s+x.v,0);
@@ -991,13 +1044,17 @@ const IC={
   obiettivi:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/>',
   impostazioni:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
 const PAGES=[['dashboard','Dashboard'],['conti','Conti'],['investimenti','Investimenti'],['entrate','Entrate'],['spese','Spese'],['debiti','Debiti'],['obiettivi','Obiettivi'],['impostazioni','Impostazioni']];
-['nav','mnav'].forEach(id=>{ const n=$(id); PAGES.forEach(([k,t])=>{ const a=el('a'); a.href='#'+k; a.dataset.p=k; a.innerHTML='<svg class="i" viewBox="0 0 24 24">'+IC[k]+'</svg>'; a.append(el('span',null,t)); n.append(a); }); });
+const MAIN4=['dashboard','conti','investimenti','spese'];
+PAGES.forEach(([k,t])=>{ const a=el('a'); a.href='#'+k; a.dataset.p=k; a.innerHTML='<svg class="i" viewBox="0 0 24 24">'+IC[k]+'</svg>'; a.append(el('span',null,t)); $('nav').append(a); });
+MAIN4.forEach(k=>{ const t=PAGES.find(x=>x[0]===k)[1]; const a=el('a'); a.href='#'+k; a.dataset.p=k; a.innerHTML='<svg class="i" viewBox="0 0 24 24">'+IC[k]+'</svg>'; a.append(el('span',null,k==='dashboard'?'Home':t)); $('mnav').append(a); });
+{ const a=el('a'); a.dataset.more='1'; a.tabIndex=0; a.setAttribute('role','button'); a.innerHTML='<svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>'; a.append(el('span',null,'Altro'));
+  const open=()=>{ $('mMore').hidden=false; }; a.onclick=open; a.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } }; $('mnav').append(a);
+  PAGES.filter(x=>!MAIN4.includes(x[0])).forEach(([k,t])=>{ const l=el('a'); l.href='#'+k; l.style.cssText='display:flex;align-items:center;gap:14px;padding:14px 10px;text-decoration:none;color:var(--fg);font-size:16px;font-weight:500;border-bottom:1px solid var(--line)'; l.innerHTML='<svg class="i" viewBox="0 0 24 24" style="stroke:var(--accent)">'+IC[k]+'</svg>'; l.append(el('span',null,t)); l.onclick=()=>{ $('mMore').hidden=true; }; $('moreList').append(l); }); }
 function route(){
   let p=(location.hash||'').slice(1); if(!PAGES.some(x=>x[0]===p)) p='dashboard';
   document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on', s.id==='p-'+p));
-  document.querySelectorAll('#nav a,#mnav a').forEach(a=>{ a.classList.toggle('on', a.dataset.p===p); if(a.dataset.p===p) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('#nav a,#mnav a').forEach(a=>{ a.classList.toggle('on', a.dataset.more? !MAIN4.includes(p) : a.dataset.p===p); if(a.dataset.p===p) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   $('pageTitle').textContent=PAGES.find(x=>x[0]===p)[1];
-  const m=document.querySelector('#mnav a.on'); if(m) m.scrollIntoView({block:'nearest',inline:'center'});
   if(p==='investimenti') renderAlloc(positionsNow());
   window.scrollTo(0,0);
 }
