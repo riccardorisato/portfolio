@@ -240,7 +240,7 @@ aside{border-right:0;padding-top:30px}
         <div class="chartbox tv" id="mainWrap"><div class="tvleg" id="tvLeg"><div class="tvv" id="tvV">—</div><div class="tvd" id="tvD">—</div></div><div id="mainChart" style="position:absolute;inset:0"></div></div>
       </div>
       <div class="card">
-        <h2>Come è diviso</h2><div class="sub">Tocca una voce per i dettagli</div>
+        <h2>Come è diviso</h2><div class="sub">Totale lordo, prima del prestito Nexo. Tocca una voce per i dettagli</div>
         <div class="donut" style="height:210px;margin-top:12px"><canvas id="dashPie"></canvas><div class="center"><div class="t">Totale</div><div class="n" id="dashPieN">—</div></div></div>
         <div class="list mt" id="dashPieList"></div>
       </div>
@@ -256,7 +256,7 @@ aside{border-right:0;padding-top:30px}
   <section class="page" id="p-conti">
     <div class="grid g3 acgrid" id="accCards"></div>
     <div class="card mt" id="allDetail">
-      <div class="chead"><div><h2>Tutti i conti insieme</h2><div class="sub">Ogni asset sommato su tutti i conti, dal giorno in cui l'hai comprato</div></div></div>
+      <div class="chead"><div><h2>Tutti i conti insieme</h2><div class="sub">Solo investimenti (ETF, azioni, crypto) sommati su tutti i conti, dal giorno in cui li hai comprati. Euro e USDC sono nella liquidità.</div></div></div>
       <div class="allsum" id="allSum"></div>
       <div class="movers" id="allBars"></div>
       <div class="tw"><table id="allTable"><thead><tr><th>Asset</th><th>Dove</th><th>Valore</th><th>Costo</th><th>Guadagno</th><th>%</th><th>Quantità</th><th>Prezzo medio</th><th>Prezzo ora</th></tr></thead><tbody></tbody></table></div>
@@ -644,7 +644,7 @@ function points(){
 let mainChart, donutChart, rendChart, assetChart;
 // ---------- allocazioni
 function groups(P){
-  const rows=P.rows.filter(r=>r.v>0.5);
+  const rows=P.rows.filter(r=>r.v>0.5 && ['ETF','Azioni','Crypto'].includes(r.c));
   if(DRILL){
     const sub = rows.filter(r=> (GROUP==='c'? r.c : r.p)===DRILL);
     const m=new Map(); sub.forEach(r=>{ const k=NAMES[r.a]||r.a; const o=m.get(k)||{k, v:0, a:r.a}; o.v+=r.v; m.set(k,o); });
@@ -657,11 +657,11 @@ function groups(P){
 function renderAlloc(P){
   const g=groups(P); const tot=g.reduce((s,x)=>s+x.v,0);
   const order = DRILL ? g.map(x=>x.k) : (GROUP==='c'? CLASS_ORDER : PLAT_ORDER);
-  const colorOf = k => PAL[order.indexOf(k) % PAL.length];
-  $('dT').textContent = DRILL || 'Totale'; $('dN').textContent = eur(tot);
+  const colorOf = k => (!DRILL && GROUP==='c' && CLASS_COL[k]) ? CLASS_COL[k] : (!DRILL && GROUP==='p' && ACC_COL[k]) ? ACC_COL[k] : PAL[order.indexOf(k) % PAL.length];
+  $('dT').textContent = DRILL || 'Investito'; $('dN').textContent = eur(tot);
   const cr=$('crumbs'); cr.replaceChildren();
   if(DRILL){ const b=document.createElement('button'); b.className='btn'; b.textContent='← Tutto'; b.onclick=()=>{DRILL=null; renderAlloc(positionsNow());}; const s=document.createElement('span'); s.className='lbl'; s.textContent=DRILL+' · '+g.length+' asset'; cr.append(b,s); }
-  else { const s=document.createElement('span'); s.className='lbl'; s.textContent='Totale '+eur(tot)+', BBVA e soldi del prestito Nexo inclusi'; cr.append(s); }
+  else { const s=document.createElement('span'); s.className='lbl'; s.textContent='Totale investimenti '+eur(tot)+'. Liquidità e USDC sono nella Dashboard.'; cr.append(s); }
   const list=$('allocList'); list.replaceChildren();
   g.forEach(x=>{
     const li=document.createElement('div'); li.className='li';
@@ -685,10 +685,12 @@ function renderAlloc(P){
 function rangeChange(a){ const [t0,t1]=rangeBounds(); const p0=priceAt(a,t0), p1=priceAt(a,t1); return p0? (p1-p0)/p0 : null; }
 function renderMovers(P){
   const [t0,t1]=rangeBounds();
-  $('moversSub').textContent='Variazione di prezzo, '+RANGES[RANGE].lab+', sulle quantità che hai oggi';
+  $('moversSub').textContent = RANGE==='ALL' ? 'Quanto guadagni o perdi su ogni asset rispetto a quanto l\'hai pagato' : 'Variazione di prezzo, '+RANGES[RANGE].lab+', sulle quantità che hai oggi';
   const m=new Map();
   P.rows.filter(r=>r.v>5 && !['EUR','USDC','DEBT_USD'].includes(r.a)).forEach(r=>{ const o=m.get(r.a)||{a:r.a,q:0}; o.q+=r.q; m.set(r.a,o); });
-  const rows=Array.from(m.values()).map(o=>{ const p0=priceAt(o.a,t0), p1=priceAt(o.a,t1); return {a:o.a, pct:p0?(p1-p0)/p0:0, eur:o.q*(p1-p0)}; }).sort((x,y)=>y.eur-x.eur);
+  let rows;
+  if(RANGE==='ALL'){ rows=aggAssets(P).map(x=>({a:x.a, pct:x.pct||0, eur:x.pnl})).sort((x,y)=>y.eur-x.eur); }
+  else rows=Array.from(m.values()).filter(o=>!isStable(o.a)).map(o=>{ const p0=priceAt(o.a,t0), p1=priceAt(o.a,t1); return {a:o.a, pct:p0?(p1-p0)/p0:0, eur:o.q*(p1-p0)}; }).sort((x,y)=>y.eur-x.eur);
   const maxAbs=Math.max(...rows.map(r=>Math.abs(r.eur)),1);
   const box=$('movers'); box.replaceChildren();
   rows.forEach(r=>{
@@ -812,13 +814,14 @@ function renderMain(){
 
 
 // ---------- conti
+const isStable = x => ['USDC','EUR','DEBT_USD'].includes(x);
 function aggAssets(P){
   const m=new Map();
-  P.rows.filter(r=>r.pnl!==null && !['EUR','DEBT_USD'].includes(r.a) && r.c!=='Liquidità' && (r.v>1 || r.cost>1)).forEach(r=>{
+  P.rows.filter(r=>r.pnl!==null && ['ETF','Azioni','Crypto'].includes(r.c) && (r.v>1 || r.cost>1)).forEach(r=>{
     const o=m.get(r.a)||{a:r.a, q:0, v:0, cost:0, px:r.px, where:new Map()};
     o.q+=r.q; o.v+=r.v; o.cost+=r.cost; o.where.set(r.p,(o.where.get(r.p)||0)+r.v); m.set(r.a,o);
   });
-  return Array.from(m.values()).filter(x=>x.cost>1).map(x=>Object.assign(x,{pnl:x.v-x.cost, pct:x.cost? (x.v-x.cost)/x.cost : null})).sort((a,b)=>b.pnl-a.pnl);
+  return Array.from(m.values()).filter(x=>x.v>0.5||x.cost>1).map(x=>Object.assign(x,{pnl:x.v-x.cost, pct:x.cost? (x.v-x.cost)/x.cost : null})).sort((a,b)=>b.pnl-a.pnl);
 }
 function renderAll2(agg, pnl, cost, val){
   const sum=$('allSum'); sum.replaceChildren();
