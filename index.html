@@ -192,7 +192,7 @@ aside{border-right:0;padding-top:30px}
 .allsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:16px 0 8px}
 .allsum .kv{font-size:28px}
 #allBars .mv{grid-template-columns:130px minmax(0,1fr) 96px 70px}
-@media (max-width:560px){.allsum .kv{font-size:19px}#allBars .mv{grid-template-columns:84px minmax(0,1fr) 74px 58px}}
+@media (max-width:560px){.allsum{gap:10px}.allsum .kv{font-size:17px;white-space:nowrap}#allBars .mv{grid-template-columns:84px minmax(0,1fr) 74px 58px}}
 </style>
 </head>
 <body>
@@ -255,13 +255,6 @@ aside{border-right:0;padding-top:30px}
   <!-- CONTI -->
   <section class="page" id="p-conti">
     <div class="grid g3 acgrid" id="accCards"></div>
-    <div class="card mt" id="allDetail">
-      <div class="chead"><div><h2>Tutti i conti insieme</h2><div class="sub">Solo investimenti (ETF, azioni, crypto) sommati su tutti i conti, dal giorno in cui li hai comprati. Euro e USDC sono nella liquidità.</div></div></div>
-      <div class="allsum" id="allSum"></div>
-      <div class="movers" id="allBars"></div>
-      <div class="tw"><table id="allTable"><thead><tr><th>Asset</th><th>Dove</th><th>Valore</th><th>Costo</th><th>Guadagno</th><th>%</th><th>Quantità</th><th>Prezzo medio</th><th>Prezzo ora</th></tr></thead><tbody></tbody></table></div>
-      <p class="small">Il costo è quello che hai speso per comprare, convertito in euro. I BTC contano insieme su tutti i conti, anche quelli a garanzia del prestito Nexo.</p>
-    </div>
     <div class="card mt" id="accDetail"><h2 id="adTitle">—</h2><div class="sub" id="adSub">—</div><div class="tw"><table id="adTable"><thead><tr><th>Asset</th><th>Tipo</th><th>Valore</th><th>Quantità</th><th>Prezzo</th><th>Guadagno</th><th>Peso nel conto</th></tr></thead><tbody></tbody></table></div></div>
   </section>
 
@@ -273,15 +266,19 @@ aside{border-right:0;padding-top:30px}
       <div class="card kpi"><div class="lbl">Realizzato (titoli venduti)</div><div class="kv" id="kReal">—</div><div class="ks">Trade Republic, dividendi inclusi</div></div>
       <div class="card kpi"><div class="lbl">Oggi</div><div class="kv" id="iDay">—</div><div class="ks">Variazione delle ultime 24 ore</div></div>
     </div>
-    <div class="grid g2 mt">
-      <div class="card">
+    <div class="card mt">
         <div class="chead"><div><h2>Come è investito</h2><div class="sub">Tocca una fetta o una riga per aprirla</div></div>
           <div class="seg" id="allocTabs"><button data-g="c" class="on">Per tipo</button><button data-g="p">Per conto</button></div></div>
         <div class="crumbs" id="crumbs"></div>
         <div class="donutwrap"><div class="donut"><canvas id="donut"></canvas><div class="center"><div class="t" id="dT">Totale</div><div class="n" id="dN">—</div></div></div><div class="list" id="allocList"></div></div>
       </div>
-      <div class="card"><h2>Chi sale e chi scende</h2><div class="sub" id="moversSub">—</div><div class="movers" id="movers"></div></div>
-    </div>
+      <section class="card mt" id="allDetail">
+      <div class="chead"><div><h2>Tutti gli asset insieme</h2><div class="sub">Ogni asset sommato su tutti i conti, dal giorno in cui l'hai comprato. Euro e USDC sono nella liquidità.</div></div></div>
+      <div class="allsum" id="allSum"></div>
+      <div class="movers" id="allBars"></div>
+      <div class="tw"><table id="allTable"><thead><tr><th>Asset</th><th>Dove</th><th>Valore</th><th>Costo</th><th>Guadagno</th><th>%</th><th>Quantità</th><th>Prezzo medio</th><th>Prezzo ora</th></tr></thead><tbody></tbody></table></div>
+      <p class="small">Il costo è quello che hai speso per comprare, convertito in euro. I BTC contano insieme su tutti i conti, anche quelli a garanzia del prestito Nexo.</p>
+    </section>
     <div class="card mt">
       <h2>Posizioni</h2><div class="sub">Tocca una riga per il grafico. Tocca un'intestazione per ordinare. Il periodo segue il grafico della Dashboard.</div>
       <div class="tw"><table id="posTable"><thead><tr><th data-k="n">Asset</th><th data-k="p">Conto</th><th data-k="v">Valore</th><th data-k="d1">Oggi</th><th data-k="rng" id="thRange">Periodo</th><th data-k="pnl">Guadagno</th><th data-k="pnlp">%</th><th data-k="q">Quantità</th><th data-k="px">Prezzo</th><th data-k="w">Peso</th></tr></thead><tbody></tbody></table></div>
@@ -823,9 +820,10 @@ function aggAssets(P){
   });
   return Array.from(m.values()).filter(x=>x.v>0.5||x.cost>1).map(x=>Object.assign(x,{pnl:x.v-x.cost, pct:x.cost? (x.v-x.cost)/x.cost : null})).sort((a,b)=>b.pnl-a.pnl);
 }
-function renderAll2(agg, pnl, cost, val){
+function renderInvAgg(P){
+  const agg=aggAssets(P), pnl=agg.reduce((s,x)=>s+x.pnl,0), cost=agg.reduce((s,x)=>s+x.cost,0), val=agg.reduce((s,x)=>s+x.v,0);
   const sum=$('allSum'); sum.replaceChildren();
-  [['Valore oggi',eur(val),''],['Speso per comprarli',eur(cost),''],['Guadagno o perdita',sgn(pnl)+' ('+fP.format(cost? pnl/cost:0)+')',cls(pnl)]].forEach(([k,v,c])=>{ const d=el('div'); d.append(el('div','lbl',k), el('div','kv '+c,v)); sum.append(d); });
+  [['Valore oggi',eur(val),''],['Speso per comprarli',eur(cost),''],['Guadagno o perdita',sgn(pnl),cls(pnl),fP.format(cost? pnl/cost:0)]].forEach(([k,v,c,p])=>{ const d=el('div'); d.append(el('div','lbl',k), el('div','kv '+c,v)); if(p) d.append(el('div','ks '+c,p+' sul costo')); sum.append(d); });
   const box=$('allBars'); box.replaceChildren(); const mx=Math.max(1,...agg.map(x=>Math.abs(x.pnl)));
   agg.forEach(x=>{
     const e=el('div','mv'); const tr=el('div','track'); const z=el('div','z'); const b=el('div','b'); const w=Math.abs(x.pnl)/mx*50;
@@ -845,15 +843,9 @@ const ACCOUNTS = ['Trade Republic','Nexo','OKX','Crypto.com','BBVA'];
 const ACC_DESC = {'Trade Republic':'ETF, azioni e conto','Nexo':'Crypto, deposito e prestito','OKX':'Crypto e liquidità','Crypto.com':'Crypto','BBVA':'Conto corrente'};
 const ACC_COL = {'Trade Republic':PAL[0],'Nexo':PAL[1],'OKX':PAL[2],'Crypto.com':PAL[3],'BBVA':PAL[4]};
 const CLASS_COL = {'ETF':PAL[0],'Azioni':PAL[1],'Crypto':PAL[2],'Stablecoin':PAL[3],'Liquidità':PAL[4]};
-let ACC = 'ALL';
+let ACC = 'Trade Republic';
 function renderConti(P){
   const box=$('accCards'); box.replaceChildren();
-  const agg=aggAssets(P); const aggPnl=agg.reduce((s,x)=>s+x.pnl,0), aggCost=agg.reduce((s,x)=>s+x.cost,0), aggVal=agg.reduce((s,x)=>s+x.v,0);
-  { const c=el('div','acc'+(ACC==='ALL'?' on':'')); c.tabIndex=0; c.setAttribute('role','button');
-    const hh=el('div','h'); hh.append(el('div','ic','∑')); const t=el('div'); t.append(el('b',null,'Tutti i conti'), el('div','sub','Guadagni e perdite per asset')); hh.append(t);
-    const kv=el('div','kv '+cls(aggPnl),sgn(aggPnl)); kv.style.marginTop='12px';
-    c.append(hh,kv,el('div','ks',fP.format(aggCost? aggPnl/aggCost:0)+' su '+eur(aggCost)+' investiti'));
-    const go=()=>{ ACC='ALL'; renderConti(positionsNow()); }; c.onclick=go; c.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; box.append(c); }
   ACCOUNTS.forEach(a=>{
     const rows=P.rows.filter(r=>r.p===a && r.v>0.5);
     const debt=P.rows.filter(r=>r.p===a && r.c==='Debito').reduce((s,r)=>s-r.v,0);
@@ -870,8 +862,6 @@ function renderConti(P){
     c.onclick=go; c.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } };
     box.append(c);
   });
-  $('allDetail').style.display = ACC==='ALL'? '' : 'none'; $('accDetail').style.display = ACC==='ALL'? 'none' : '';
-  if(ACC==='ALL'){ renderAll2(agg, aggPnl, aggCost, aggVal); return; }
   const rows=P.rows.filter(r=>r.p===ACC && Math.abs(r.v)>0.5).sort((x,y)=>y.v-x.v);
   const tot=rows.filter(r=>r.v>0).reduce((s,r)=>s+r.v,0);
   $('adTitle').textContent=ACC; $('adSub').textContent='Tutto quello che c\'è dentro · '+eur(tot)+(ACC==='BBVA'?' · saldo indicato da te il 14 dicembre':'');
@@ -1110,7 +1100,7 @@ function route(){
 window.addEventListener('hashchange', route);
 
 // ---------- tutto insieme
-function renderAll(){ const P=positionsNow(); renderDash(P); renderMain(); renderAlloc(P); renderMovers(P); renderTable(P); renderConti(P); renderDebiti(P); renderGoals(P); renderDashSpese(); }
+function renderAll(){ const P=positionsNow(); renderDash(P); renderMain(); renderAlloc(P); renderInvAgg(P); renderTable(P); renderConti(P); renderDebiti(P); renderGoals(P); renderDashSpese(); }
 function renderStatic(){ renderEntrate(); renderSpese(); }
 document.querySelectorAll('#ranges button').forEach(b=>b.onclick=async()=>{
   document.querySelectorAll('#ranges button').forEach(x=>x.classList.toggle('on',x===b)); RANGE=b.dataset.r;
