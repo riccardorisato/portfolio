@@ -331,10 +331,11 @@ aside{border-right:0;padding-top:30px}
       <div class="card"><h2>Per categoria</h2><div class="sub" id="sCatSub">—</div><div class="rows mt" id="sCats"></div></div>
     </div>
     <div class="card mt">
-      <h2>Aggiungi una spesa</h2><div class="sub">Contanti, bonifici o altro che non passa dalla carta. Resta salvata su questo dispositivo: premi «Copia per la chat» e mandamela per averla ovunque.</div>
-      <form class="form mt" id="spForm">
+      <h2>Aggiungi una spesa</h2><div class="sub">Da qualsiasi conto: Hype, Revolut, PayPal, UniCredit, contanti o altro. Resta salvata su questo dispositivo: premi «Copia per la chat» e mandamela per averla ovunque.</div>
+      <form class="form mt" id="spForm" style="grid-template-columns:repeat(3,minmax(0,1fr))">
         <div class="field"><label for="mAmt">Importo €</label><input id="mAmt" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="12,50"></div>
         <div class="field"><label for="mWhere">Dove o cosa</label><input id="mWhere" placeholder="Es. Pizzeria"></div>
+        <div class="field"><label for="mAcc">Da quale conto</label><select id="mAcc"><option>Contanti</option><option>Trade Republic</option><option>BBVA</option><option>Hype</option><option>Revolut</option><option>PayPal</option><option>UniCredit</option></select></div>
         <div class="field"><label for="mCat">Categoria</label><select id="mCat"></select></div>
         <div class="field"><label for="mDate">Data</label><input id="mDate" type="date" required></div>
         <div class="field"><label>&nbsp;</label><button class="btn" type="submit" style="background:var(--accent);color:#fff;border-color:var(--accent)">Aggiungi</button></div>
@@ -964,7 +965,7 @@ function renderSpese(){
     sl.onchange=()=>{ if(sl.value===s[3]) delete catOver[s[4]]; else catOver[s[4]]=sl.value; lsSet('pfcat',catOver); catRows('sCats',SPMONTH); renderDashSpese(); };
     const tc=el('td'); tc.style.textAlign='left'; tc.append(sl);
     const wh=el('td',null,s[1]);
-    if(String(s[4]).startsWith('m')){ const x=el('button','xb','×'); x.title='Togli questa spesa'; x.setAttribute('aria-label','Togli la spesa '+s[1]); x.onclick=()=>{ lsSet('pfmanual', manualSp().filter(m=>m[4]!==s[4])); applyManual(); renderSpese(); renderDashSpese(); }; wh.append(' ', el('span','small','· a mano'), x); }
+    if(String(s[4]).startsWith('m')){ const x=el('button','xb','×'); x.title='Togli questa spesa'; x.setAttribute('aria-label','Togli la spesa '+s[1]); x.onclick=()=>{ lsSet('pfmanual', manualSp().filter(m=>m[4]!==s[4])); applyManual(); renderSpese(); renderDashSpese(); }; wh.append(' ', el('span','small','· '+(s[5]||'a mano')), x); }
     tr.append(el('td',null,new Date(s[0]).toLocaleDateString('it-IT',{day:'numeric',month:'short'})), wh, el('td','strong',fE2.format(s[2])), tc);
     tb.append(tr);
   });
@@ -975,10 +976,10 @@ function initSpForm(){
   $('spForm').onsubmit=e=>{ e.preventDefault();
     const amt=parseFloat(String($('mAmt').value).replace(',','.')); const d=$('mDate').value; const w=$('mWhere').value.trim()||'Spesa a mano';
     if(!(amt>0)||!d) return;
-    const l=manualSp(); l.push([d,w,Math.round(amt*100)/100,$('mCat').value,'m'+Date.now()]); lsSet('pfmanual',l); applyManual();
+    const l=manualSp(); l.push([d,w,Math.round(amt*100)/100,$('mCat').value,'m'+Date.now(),$('mAcc').value]); lsSet('pfmanual',l); applyManual();
     $('mAmt').value=''; $('mWhere').value=''; SPMONTH=d.slice(0,7); const sm=$('sMonthSel'); sm.value=SPMONTH;
-    $('mOk').textContent='Aggiunta: '+fE2.format(amt)+' · '+w; renderSpese(); renderDashSpese(); };
-  $('mCopy').onclick=async()=>{ const l=manualSp(); const t=l.length? 'Spese aggiunte a mano:\n'+l.map(x=>x[0]+' | '+x[1]+' | '+String(x[2]).replace('.',',')+' € | '+x[3]).join('\n') : 'Nessuna spesa aggiunta a mano.';
+    $('mOk').textContent='Aggiunta: '+fE2.format(amt)+' · '+w+' · '+$('mAcc').value; renderSpese(); renderDashSpese(); };
+  $('mCopy').onclick=async()=>{ const l=manualSp(); const t=l.length? 'Spese aggiunte a mano:\n'+l.map(x=>x[0]+' | '+x[1]+' | '+String(x[2]).replace('.',',')+' € | '+x[3]+' | '+(x[5]||'')).join('\n') : 'Nessuna spesa aggiunta a mano.';
     try{ await navigator.clipboard.writeText(t); $('mOk').textContent='Copiato. Incollalo in chat e le salvo per sempre su tutti i dispositivi.'; }catch(e){ prompt('Copia questo testo e mandamelo in chat:',t); } };
 }
 function renderDashSpese(){
